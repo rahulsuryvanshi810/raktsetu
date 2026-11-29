@@ -399,120 +399,17 @@ def slicers(prefix, extra=()):
 
 
 def build_report(rp):
-    p1 = slicers("a", [("Components", "component_name", "Component")]) + cards("ac", 88, [
-        ("Units Requested", "Units requested"), ("Fill Rate %", "Fill rate"), ("Units Unfilled", "Units short"),
-        ("Units Expired", "Units expired"), ("Wastage %", "Wastage (of produced)"),
-        ("Emergency Fill Rate %", "Emergency fill rate")]) + [
-        visual("aline", "clusteredColumnChart", 20, 196, 760, 300,
-               {"Category": [C("Date", "Month Start")], "Y": [M("Units Unfilled"), M("Units Expired")]},
-               "Short here, expired there: units short vs units expired by month"),
-        visual("abank", "clusteredBarChart", 796, 196, 464, 300,
-               {"Category": [C("Centres", "bank_name")], "Y": [M("Fill Rate %")]}, "Fill rate by blood centre"),
-        visual("atab", "tableEx", 20, 512, 1240, 192,
-               {"Values": [C("Centres", "bank_name"), C("Centres", "district"), M("Units Requested"),
-                           M("Fill Rate %"), M("Units Unfilled"), M("Units Produced"), M("Expiry Rate %"),
-                           M("Wasted Value (₹)"), M("Units via Transfer")]}, "Centre scorecard"),
-    ]
-    p2 = [visual("bbank", "slicer", 20, 14, 300, 62, {"Values": [C("Centres", "bank_name")]}, "Blood centre"),
-          visual("bcomp", "slicer", 330, 14, 290, 62, {"Values": [C("Components", "component_name")]}, "Component"),
-          visual("bsafe", "slicer", 630, 14, 290, 62, {"Values": [C("Safety Stock Days", "Safety Stock Days")]},
-                 "Safety stock target (days)")] + cards("bc", 88, [
-        ("Stock on Shelf", "Units on shelf (last day)"), ("Days of Cover", "Days of cover"),
-        ("Expiring in 48h", "Expiring in 48 h"), ("Shelves Below Safety Stock", "Shelves below target"),
-        ("Units Needed for Safety Stock", "Units needed to reach target")]) + [
-        visual("bmat", "pivotTable", 20, 196, 620, 300,
-               {"Rows": [C("Centres", "bank_name")], "Columns": [C("Blood Groups", "blood_group")],
-                "Values": [M("Days of Cover")]}, "Days of cover: centre x blood group (last day)"),
-        visual("btrend", "lineChart", 656, 196, 604, 300,
-               {"Category": [C("Date", "Week Start")], "Y": [M("Avg Units on Shelf")],
-                "Series": [C("Components", "component_name")]}, "Average units on shelf by week"),
-        visual("bexp", "clusteredColumnChart", 20, 512, 620, 192,
-               {"Category": [C("Date", "Month Start")], "Y": [M("Units Expired")],
-                "Series": [C("Components", "component")]}, "Units expired by month"),
-        visual("bage", "clusteredBarChart", 656, 512, 604, 192,
-               {"Category": [C("Components", "component_name")], "Y": [M("Median Age at Issue (days)")]},
-               "Median age at issue (FEFO check)"),
-    ]
-    p3 = slicers("c", [("Components", "component_name", "Component")]) + cards("cc", 88, [
-        ("Units Unfilled", "Units short"), ("Rh Negative Fill Rate %", "Rh-negative fill"),
-        ("Rh Positive Fill Rate %", "Rh-positive fill"), ("O Neg Given to Other Groups %", "O-neg given to others"),
-        ("Thalassaemia Short Visits %", "Thalassaemia visits short"), ("Median TAT Emergency (min)",
-                                                                       "Median emergency TAT (min)")]) + [
-        visual("ccat", "clusteredBarChart", 20, 196, 410, 300,
-               {"Category": [C("Requests", "patient_category")], "Y": [M("Units Unfilled")]}, "Units short by patient category"),
-        visual("cgrp", "clusteredColumnChart", 440, 196, 400, 300,
-               {"Category": [C("Blood Groups", "blood_group")], "Y": [M("Fill Rate %")]}, "Fill rate by blood group"),
-        visual("cmon", "lineChart", 850, 196, 410, 300,
-               {"Category": [C("Date", "Month Name")], "Y": [M("Fill Rate %")], "Series": [C("Components", "component")]},
-               "Fill rate by calendar month"),
-        visual("chosp", "tableEx", 20, 512, 1240, 192,
-               {"Values": [C("Hospitals", "hospital_name"), C("Hospitals", "beds"), M("Units Requested"),
-                           M("Fill Rate %"), M("Emergency Fill Rate %"), M("Median TAT Emergency (min)"),
-                           M("Units via Transfer")]}, "Hospitals"),
-    ]
-    p4 = slicers("d", [("Donations", "source", "Walk-in / camp")]) + cards("dc", 88, [
-        ("Donor Visits", "Donor visits"), ("Donations Collected", "Bags collected"), ("Deferral %", "Deferral rate"),
-        ("Female Donor %", "Women donors"), ("TTI Reactive %", "Infection-marker reactive"),
-        ("Donor Return 12M %", "First-timers back in 12 months")]) + [
-        visual("dmon", "clusteredColumnChart", 20, 196, 760, 300,
-               {"Category": [C("Date", "Month Start")], "Y": [M("Donations Collected")],
-                "Series": [C("Donations", "source")]}, "Bags collected by month (camps dry up in summer)"),
-        visual("dcamp", "clusteredBarChart", 796, 196, 464, 300,
-               {"Category": [C("Camps", "organiser_type")], "Y": [M("Avg Units per Camp")]}, "Average bags per camp"),
-        visual("dtype", "donutChart", 20, 512, 300, 192,
-               {"Category": [C("Donations", "donor_type")], "Y": [M("Donations Collected")]}, "Voluntary vs replacement"),
-        visual("ddef", "clusteredBarChart", 330, 512, 450, 192,
-               {"Category": [C("Donations", "deferral_reason")], "Y": [M("Deferred Visits")]}, "Why donors were deferred"),
-        visual("dseg", "clusteredBarChart", 796, 512, 464, 192,
-               {"Category": [C("Donors", "segment")], "Y": [M("Unique Donors")]}, "Donor segments"),
-    ]
-    p5 = [visual("ebank", "slicer", 20, 14, 300, 62, {"Values": [C("Centres", "bank_name")]}, "Blood centre"),
-          visual("ecomp", "slicer", 330, 14, 290, 62, {"Values": [C("Components", "component_name")]}, "Component")] + cards(
-        "ec", 88, [("Forecast Units", "Forecast: next 8 weeks"), ("Back-test WAPE %", "Back-test error (WAPE)"),
-                   ("Recommended Transfer Units", "Units to move tonight"), ("Recall List Donors", "Donors to call"),
-                   ("Avg Return Probability %", "Avg return probability")]) + [
-        visual("eline", "lineChart", 20, 196, 1240, 260,
-               {"Category": [C("Forecast", "week_start")],
-                "Y": [M("Actual Weekly Units"), M("Back-test Forecast"), M("Forecast Units"), M("Forecast Low"),
-                      M("Forecast High")]}, "Weekly demand: actual, back-test and 8-week forecast"),
-        visual("etr", "tableEx", 20, 472, 620, 232,
-               {"Values": [C("Recommended Transfers", "from_bank_id"), C("Recommended Transfers", "to_bank_id"),
-                           C("Recommended Transfers", "component"), C("Recommended Transfers", "blood_group"),
-                           C("Recommended Transfers", "units"), C("Recommended Transfers", "earliest_expiry"),
-                           C("Recommended Transfers", "road_km")]}, "Tonight's transfer plan"),
-        visual("erec", "tableEx", 656, 472, 604, 232,
-               {"Values": [C("Donor Recall List", "rank"), C("Donor Recall List", "donor_id"),
-                           C("Donor Recall List", "home_bank_id"), C("Donor Recall List", "blood_group"),
-                           C("Donor Recall List", "days_since_last"), C("Donor Recall List", "p_return")]},
-               "Donor recall list (call first)"),
-    ]
-    p6 = [visual("fcomp", "slicer", 20, 14, 300, 62, {"Values": [C("Components", "component_name")]}, "Component")] + cards(
-        "fc", 88, [("Scenario Fill As-is %", "Fill rate today"), ("Scenario Fill Smart %", "Fill rate, network policy"),
-                   ("Scenario Unfilled Cut %", "Fewer units short"), ("Scenario Expired Cut %", "Fewer units expired"),
-                   ("Scenario Transfers Smart", "Units moved (network)")]) + [
-        visual("fun", "clusteredColumnChart", 20, 196, 620, 300,
-               {"Category": [C("Date", "Month Start")], "Y": [M("Scenario Unfilled As-is"), M("Scenario Unfilled Smart")]},
-               "Units short: today vs network policy"),
-        visual("fex", "clusteredColumnChart", 656, 196, 604, 300,
-               {"Category": [C("Date", "Month Start")], "Y": [M("Scenario Expired As-is"), M("Scenario Expired Smart")]},
-               "Units expired: today vs network policy"),
-        visual("ftr", "tableEx", 20, 512, 1240, 192,
-               {"Values": [C("Transfers", "from_bank_id"), C("Transfers", "to_bank_id"), C("Transfers", "reason"),
-                           M("Transfers"), M("Units Transferred"), M("Avg Transfer Distance km")]},
-               "Transfers that happen today (as-is)"),
-    ]
+    from report_design import build_pages
     theme = {"name": "raktsetu_theme.json", "path": "raktsetu_theme.json", "type": 202}
     report = {
-        "config": json.dumps({"version": "5.43", "themeCollection": {"customTheme": {
-            "name": "raktsetu_theme.json", "version": "5.43", "type": 2}}, "activeSectionIndex": 0,
-            "defaultDrillFilterOtherVisuals": True, "settings": {"useStylableVisualContainerHeader": True}}),
+        "config": json.dumps({"version": "5.55", "themeCollection": {
+            "customTheme": {"name": "raktsetu_theme.json", "reportVersionAtImport": "5.55", "type": 1}},
+            "activeSectionIndex": 0, "defaultDrillFilterOtherVisuals": True,
+            "settings": {"useStylableVisualContainerHeader": True, "exportDataMode": 1}}),
         "layoutOptimization": 0,
         "resourcePackages": [{"resourcePackage": {"name": "RegisteredResources", "type": 1, "items": [theme],
                                                   "disabled": False}}],
-        "sections": [page("ReportSection1", "1 Network overview", p1, 0), page("ReportSection2", "2 Stock & expiry", p2, 1),
-                     page("ReportSection3", "3 Shortages", p3, 2), page("ReportSection4", "4 Donors & camps", p4, 3),
-                     page("ReportSection5", "5 Forecast & action plan", p5, 4),
-                     page("ReportSection6", "6 Network policy (what-if)", p6, 5)],
+        "sections": build_pages(),
     }
     (rp / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 

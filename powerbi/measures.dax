@@ -76,7 +76,7 @@ CALCULATE (
     'Blood Units'[source] = "Collected",
     USERELATIONSHIP ( 'Blood Units'[status_date], 'Date'[Date] )
 )
-Median Age at Issue (days) = CALCULATE ( MEDIAN ( 'Blood Units'[age_at_outcome_days] ), 'Blood Units'[status] = "Issued" )
+Median Age at Issue (days) = CALCULATE ( MEDIAN ( 'Blood Units'[age_at_outcome_days] ), 'Blood Units'[status] = "Issued", 'Blood Units'[component] <> "FFP" )
 O Neg Given to Other Groups % =
 VAR oneg = CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[status] = "Issued", 'Blood Units'[blood_group] = "O-" )
 VAR other = CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[status] = "Issued", 'Blood Units'[blood_group] = "O-", 'Blood Units'[issued_to_group] <> "O-" )
@@ -84,15 +84,27 @@ RETURN DIVIDE ( other, oneg )
 Stock Date = MAX ( 'Daily Stock'[stock_date] )
 Stock on Shelf =
 VAR d = [Stock Date]
-RETURN CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ), 'Daily Stock'[stock_date] = d )
+VAR picked = ISFILTERED ( Components[component_name] ) || ISFILTERED ( Components[component] )
+RETURN
+    IF (
+        picked,
+        CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ), 'Daily Stock'[stock_date] = d ),
+        CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ), 'Daily Stock'[stock_date] = d, 'Daily Stock'[component] <> "FFP" )
+    )
 Expiring in 48h =
 VAR d = [Stock Date]
-RETURN CALCULATE ( SUM ( 'Daily Stock'[expiring_48h] ), 'Daily Stock'[stock_date] = d )
+RETURN CALCULATE ( SUM ( 'Daily Stock'[expiring_48h] ), 'Daily Stock'[stock_date] = d, 'Daily Stock'[component] <> "FFP" )
 Daily Demand Rate =
 VAR d = [Stock Date]
-RETURN CALCULATE ( SUM ( 'Daily Stock'[avg_daily_demand] ), 'Daily Stock'[stock_date] = d )
+VAR picked = ISFILTERED ( Components[component_name] ) || ISFILTERED ( Components[component] )
+RETURN
+    IF (
+        picked,
+        CALCULATE ( SUM ( 'Daily Stock'[avg_daily_demand] ), 'Daily Stock'[stock_date] = d ),
+        CALCULATE ( SUM ( 'Daily Stock'[avg_daily_demand] ), 'Daily Stock'[stock_date] = d, 'Daily Stock'[component] <> "FFP" )
+    )
 Days of Cover = DIVIDE ( [Stock on Shelf], [Daily Demand Rate] )
-Avg Units on Shelf = AVERAGEX ( VALUES ( 'Date'[Date] ), CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ) ) )
+Avg Units on Shelf = AVERAGEX ( VALUES ( 'Date'[Date] ), CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ), 'Daily Stock'[component] <> "FFP" ) )
 Stock-out Shelf Days = COUNTROWS ( FILTER ( 'Daily Stock', 'Daily Stock'[units_on_shelf] = 0 ) )
 Safety Stock Days Value = SELECTEDVALUE ( 'Safety Stock Days'[Safety Stock Days], 3 )
 Shelves Below Safety Stock =

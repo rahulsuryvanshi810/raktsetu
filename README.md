@@ -84,6 +84,14 @@ what-if, scenario comparison, back-test WAPE, dynamic labels), a **row-level-sec
 centre manager sees only their centre, a custom theme, and a 6-page report:
 Network overview · Stock & expiry · Shortages · Donors & camps · Forecast & action plan · Network policy.
 
+### Power BI report
+
+| | |
+|---|---|
+| ![Network overview](reports/screenshots/powerbi-1-network-overview.png) | ![Stock & expiry](reports/screenshots/powerbi-2-stock-expiry.png) |
+| ![Shortages](reports/screenshots/powerbi-3-shortages.png) | ![Donors & camps](reports/screenshots/powerbi-4-donors-camps.png) |
+| ![Forecast & plan](reports/screenshots/powerbi-5-forecast-plan.png) | ![Network policy](reports/screenshots/powerbi-6-network-policy.png) |
+
 ### 4. Tableau
 [`tableau/RaktSetu.twb`](tableau) with a flat request-level extract, 16 calculated fields
 (LOD: `{FIXED [hospital_name] : …}`, table calcs: `RANK`, `RUNNING_SUM`, `LOOKUP` year-on-year),

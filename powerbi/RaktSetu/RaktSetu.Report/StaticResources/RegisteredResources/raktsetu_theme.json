@@ -1,21 +1,21 @@
 {
   "name": "RaktSetu",
   "dataColors": [
-    "#B3261E",
     "#2A6FDB",
+    "#E8711C",
     "#1E9E6A",
     "#E39B17",
     "#7A4FC9",
     "#D9577E",
     "#3B8EA5",
-    "#6B7280"
+    "#B3261E"
   ],
   "background": "#FFFFFF",
   "foreground": "#1F1F24",
-  "tableAccent": "#B3261E",
-  "good": "#1E9E6A",
-  "neutral": "#E39B17",
-  "bad": "#B3261E",
+  "tableAccent": "#7F1D1D",
+  "good": "#2E7D32",
+  "neutral": "#F2A900",
+  "bad": "#C62828",
   "maximum": "#7F1D1D",
   "center": "#E8A39C",
   "minimum": "#FBE9E7",
@@ -32,29 +32,18 @@
     },
     "label": {
       "fontFace": "Segoe UI",
-      "fontSize": 10,
-      "color": "#44444C"
+      "fontSize": 9,
+      "color": "#605E5C"
     },
     "callout": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 26,
+      "fontSize": 22,
       "color": "#1F1F24"
     }
   },
   "visualStyles": {
     "*": {
       "*": {
-        "border": [
-          {
-            "show": true,
-            "color": {
-              "solid": {
-                "color": "#E6E1E0"
-              }
-            },
-            "radius": 8
-          }
-        ],
         "background": [
           {
             "show": true,
@@ -62,7 +51,44 @@
               "solid": {
                 "color": "#FFFFFF"
               }
-            }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E6DFDD"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "transparency": 88,
+            "position": "Outer",
+            "preset": "BottomRight"
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#1F1F24"
+              }
+            },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold"
           }
         ]
       }
@@ -73,10 +99,79 @@
           {
             "color": {
               "solid": {
-                "color": "#F7F4F3"
+                "color": "#F3EFEE"
               }
             },
             "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3EFEE"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "fontSize": 22,
+            "color": {
+              "solid": {
+                "color": "#1F1F24"
+              }
+            }
+          }
+        ],
+        "categoryLabels": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "backColor": {
+              "solid": {
+                "color": "#7F1D1D"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [
+          {
+            "backColor": {
+              "solid": {
+                "color": "#7F1D1D"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ],
+        "rowHeaders": [
+          {
+            "fontSize": 9
           }
         ]
       }

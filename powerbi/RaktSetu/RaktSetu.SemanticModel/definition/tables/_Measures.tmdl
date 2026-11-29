@@ -280,7 +280,7 @@ table _Measures
 		formatString: ₹#,0
 		displayFolder: 3 Stock & wastage
 
-	measure 'Median Age at Issue (days)' = CALCULATE ( MEDIAN ( 'Blood Units'[age_at_outcome_days] ), 'Blood Units'[status] = "Issued" )
+	measure 'Median Age at Issue (days)' = CALCULATE ( MEDIAN ( 'Blood Units'[age_at_outcome_days] ), 'Blood Units'[status] = "Issued", 'Blood Units'[component] <> "FFP" )
 		lineageTag: 4223623b-cc3e-4dde-9ad5-cf06364d7c87
 		formatString: #,0
 		displayFolder: 3 Stock & wastage
@@ -300,21 +300,33 @@ table _Measures
 
 	measure 'Stock on Shelf' = 
 			VAR d = [Stock Date]
-			RETURN CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ), 'Daily Stock'[stock_date] = d )
+			VAR picked = ISFILTERED ( Components[component_name] ) || ISFILTERED ( Components[component] )
+			RETURN
+			    IF (
+			        picked,
+			        CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ), 'Daily Stock'[stock_date] = d ),
+			        CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ), 'Daily Stock'[stock_date] = d, 'Daily Stock'[component] <> "FFP" )
+			    )
 		lineageTag: 30e912f2-f2b4-4abf-8441-aefd0299436a
 		formatString: #,0
 		displayFolder: 3 Stock & wastage
 
 	measure 'Expiring in 48h' = 
 			VAR d = [Stock Date]
-			RETURN CALCULATE ( SUM ( 'Daily Stock'[expiring_48h] ), 'Daily Stock'[stock_date] = d )
+			RETURN CALCULATE ( SUM ( 'Daily Stock'[expiring_48h] ), 'Daily Stock'[stock_date] = d, 'Daily Stock'[component] <> "FFP" )
 		lineageTag: 680bac63-b856-4035-bdc9-829015eabb27
 		formatString: #,0
 		displayFolder: 3 Stock & wastage
 
 	measure 'Daily Demand Rate' = 
 			VAR d = [Stock Date]
-			RETURN CALCULATE ( SUM ( 'Daily Stock'[avg_daily_demand] ), 'Daily Stock'[stock_date] = d )
+			VAR picked = ISFILTERED ( Components[component_name] ) || ISFILTERED ( Components[component] )
+			RETURN
+			    IF (
+			        picked,
+			        CALCULATE ( SUM ( 'Daily Stock'[avg_daily_demand] ), 'Daily Stock'[stock_date] = d ),
+			        CALCULATE ( SUM ( 'Daily Stock'[avg_daily_demand] ), 'Daily Stock'[stock_date] = d, 'Daily Stock'[component] <> "FFP" )
+			    )
 		lineageTag: 3d85de89-c217-4429-8e20-07247d137018
 		formatString: #,0.0
 		displayFolder: 3 Stock & wastage
@@ -324,7 +336,7 @@ table _Measures
 		formatString: #,0.0
 		displayFolder: 3 Stock & wastage
 
-	measure 'Avg Units on Shelf' = AVERAGEX ( VALUES ( 'Date'[Date] ), CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ) ) )
+	measure 'Avg Units on Shelf' = AVERAGEX ( VALUES ( 'Date'[Date] ), CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ), 'Daily Stock'[component] <> "FFP" ) )
 		lineageTag: 046a0df5-cafd-4613-b2bb-912d7da67785
 		formatString: #,0
 		displayFolder: 3 Stock & wastage
