@@ -1,0 +1,85 @@
+{
+  "name": "RaktSetu",
+  "dataColors": [
+    "#B3261E",
+    "#2A6FDB",
+    "#1E9E6A",
+    "#E39B17",
+    "#7A4FC9",
+    "#D9577E",
+    "#3B8EA5",
+    "#6B7280"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F1F24",
+  "tableAccent": "#B3261E",
+  "good": "#1E9E6A",
+  "neutral": "#E39B17",
+  "bad": "#B3261E",
+  "maximum": "#7F1D1D",
+  "center": "#E8A39C",
+  "minimum": "#FBE9E7",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1F1F24"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#1F1F24"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#44444C"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#1F1F24"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E6E1E0"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F7F4F3"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

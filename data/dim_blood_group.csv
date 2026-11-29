@@ -1,0 +1,9 @@
+blood_group,abo,rh,population_share,sort_order,can_donate_red_cells_to,can_receive_red_cells_from
+O+,O,Positive,0.355,1,"O+, B+, A+, AB+","O+, O-"
+B+,B,Positive,0.325,2,"B+, AB+","B+, B-, O+, O-"
+A+,A,Positive,0.215,3,"A+, AB+","A+, A-, O+, O-"
+AB+,AB,Positive,0.07,4,AB+,"AB+, AB-, A+, B+, A-, B-, O+, O-"
+O-,O,Negative,0.013,5,"O+, B+, A+, AB+, O-, B-, A-, AB-",O-
+B-,B,Negative,0.011,6,"B+, AB+, B-, AB-","B-, O-"
+A-,A,Negative,0.008,7,"A+, AB+, A-, AB-","A-, O-"
+AB-,AB,Negative,0.003,8,"AB+, AB-","AB-, A-, B-, O-"

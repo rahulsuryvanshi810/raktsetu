@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raktsetu.db
+powerbi/RaktSetu/.pbi/localSettings.json
+powerbi/RaktSetu/.pbi/cache.abf
+powerbi/**/.pbi/cache.abf
+*.pbix.bak

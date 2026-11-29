@@ -1,0 +1,10 @@
+recipient_group,urgency,o_neg_units,share_pct
+O-,Emergency,622,39.7
+O-,Routine,597,38.1
+B-,Emergency,121,7.7
+O+,Emergency,106,6.8
+A-,Emergency,79,5.0
+B+,Emergency,20,1.3
+A+,Emergency,14,0.9
+AB-,Emergency,5,0.3
+AB+,Emergency,1,0.1

@@ -1,0 +1,111 @@
+table 'Camps'
+	lineageTag: 8dedf9fb-4bb0-4f20-b27c-40266703b636
+
+	column 'camp_id'
+		dataType: int64
+		formatString: 0
+		isKey
+		lineageTag: aa38d0a1-6ba2-4efe-b11c-6eb62095eef6
+		summarizeBy: none
+		sourceColumn: camp_id
+
+	column 'bank_id'
+		dataType: string
+		lineageTag: bf85bf0e-ad64-456c-a10f-aa3ff0bbac67
+		summarizeBy: none
+		sourceColumn: bank_id
+
+	column 'camp_date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 91b0e1d9-9d92-42af-ac8d-0e44e71e43a6
+		summarizeBy: none
+		sourceColumn: camp_date
+
+	column 'organiser_type'
+		dataType: string
+		lineageTag: d56f0350-8c45-4ce2-a7f4-8ad54d0b0d1a
+		summarizeBy: none
+		sourceColumn: organiser_type
+
+	column 'camp_name'
+		dataType: string
+		lineageTag: 35ce8841-4973-4d6c-8dca-bfb7001a9a8b
+		summarizeBy: none
+		sourceColumn: camp_name
+
+	column 'city'
+		dataType: string
+		lineageTag: 9b4e2c24-9479-41e6-8927-7d9b6e0d2648
+		summarizeBy: none
+		sourceColumn: city
+
+	column 'target_units'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7118e364-7709-4749-927e-ecfaa79ac9aa
+		summarizeBy: sum
+		sourceColumn: target_units
+
+	column 'registered_donors'
+		dataType: int64
+		formatString: 0
+		lineageTag: 82dc4c8e-36b5-429a-acf5-e81e71316269
+		summarizeBy: sum
+		sourceColumn: registered_donors
+
+	column 'deferred'
+		dataType: int64
+		formatString: 0
+		lineageTag: f5b78cc7-e6b3-4944-8b32-3e357922bac2
+		summarizeBy: sum
+		sourceColumn: deferred
+
+	column 'component_units'
+		dataType: int64
+		formatString: 0
+		lineageTag: a8aa7158-2b70-4525-bc67-f831cbc84759
+		summarizeBy: sum
+		sourceColumn: component_units
+
+	column 'units_collected'
+		dataType: int64
+		formatString: 0
+		lineageTag: a9f25336-83f4-49a9-88a6-39d015b52908
+		summarizeBy: sum
+		sourceColumn: units_collected
+
+	column 'target_achieved_pct'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 17e8392a-55ce-45db-9e87-e04ca2086977
+		summarizeBy: none
+		sourceColumn: target_achieved_pct
+
+	partition 'Camps' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "dim_camp.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"camp_id", "bank_id", "camp_date", "organiser_type", "camp_name", "city", "target_units", "registered_donors", "deferred", "component_units", "units_collected", "target_achieved_pct"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"camp_id", "camp_date", "target_units", "registered_donors", "deferred", "component_units", "units_collected", "target_achieved_pct"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"camp_id", Int64.Type},
+				        {"bank_id", type text},
+				        {"camp_date", type date},
+				        {"organiser_type", type text},
+				        {"camp_name", type text},
+				        {"city", type text},
+				        {"target_units", Int64.Type},
+				        {"registered_donors", Int64.Type},
+				        {"deferred", Int64.Type},
+				        {"component_units", Int64.Type},
+				        {"units_collected", Int64.Type},
+				        {"target_achieved_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

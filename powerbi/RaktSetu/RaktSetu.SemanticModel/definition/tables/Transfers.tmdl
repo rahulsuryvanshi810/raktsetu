@@ -1,0 +1,85 @@
+table 'Transfers'
+	lineageTag: 23e2fcb4-72d8-467d-894a-05e430b187ef
+
+	column 'transfer_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 766ecb15-474e-4c19-aef9-12766c006f61
+		summarizeBy: none
+		sourceColumn: transfer_id
+
+	column 'transfer_date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 134c6c92-ec5b-427c-9fde-4fbf3ff350bf
+		summarizeBy: none
+		sourceColumn: transfer_date
+
+	column 'from_bank_id'
+		dataType: string
+		lineageTag: db20a56e-dc81-4fe7-8eda-8bbb71710434
+		summarizeBy: none
+		sourceColumn: from_bank_id
+
+	column 'to_bank_id'
+		dataType: string
+		lineageTag: a6f2f7b8-0cf3-4b58-9910-8be58ce21ea3
+		summarizeBy: none
+		sourceColumn: to_bank_id
+
+	column 'component'
+		dataType: string
+		lineageTag: 03c72ba8-d605-4770-8a63-f881ffd0f9d5
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'blood_group'
+		dataType: string
+		lineageTag: c0e9ab30-ed26-42e9-97e0-11b7f8102383
+		summarizeBy: none
+		sourceColumn: blood_group
+
+	column 'units'
+		dataType: int64
+		formatString: 0
+		lineageTag: 680ac07a-2a93-4d62-bc83-5dc0d9441fa5
+		summarizeBy: sum
+		sourceColumn: units
+
+	column 'reason'
+		dataType: string
+		lineageTag: dd59ba71-36b8-4481-bb3a-4e3e7c52fa17
+		summarizeBy: none
+		sourceColumn: reason
+
+	column 'road_km'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2a25a888-0f02-4ad0-a706-7ef466aa9385
+		summarizeBy: none
+		sourceColumn: road_km
+
+	partition 'Transfers' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "fact_transfer.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"transfer_id", "transfer_date", "from_bank_id", "to_bank_id", "component", "blood_group", "units", "reason", "road_km"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"transfer_id", "transfer_date", "units", "road_km"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"transfer_id", Int64.Type},
+				        {"transfer_date", type date},
+				        {"from_bank_id", type text},
+				        {"to_bank_id", type text},
+				        {"component", type text},
+				        {"blood_group", type text},
+				        {"units", Int64.Type},
+				        {"reason", type text},
+				        {"road_km", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

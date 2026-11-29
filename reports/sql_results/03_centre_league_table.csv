@@ -1,0 +1,11 @@
+bank_id,bank_name,district,ownership,requested,fill_rate_pct,fill_rank,red_cell_expiry_pct,expiry_rank,got_by_transfer
+PUN-C,Pune Central Blood Centre,Pune,Government,42227,95.8,1,14.7,10,130
+SAT,Satara Civil Blood Centre,Satara,Government,22146,93.5,2,9.3,7,0
+PCMC,Pimpri-Chinchwad Municipal Blood Centre,Pune,Municipal,33510,92.5,3,7.6,6,290
+KOP,Kolhapur District Blood Centre,Kolhapur,Government,36804,92.2,4,4.4,2,0
+ICH,Ichalkaranji Textile City Blood Centre,Kolhapur,Charitable trust,7256,91.3,5,9.3,8,0
+SOL,Solapur Siddheshwar Blood Centre,Solapur,Government,26436,87.4,6,7.4,5,0
+BAR,Baramati Rural Blood Centre,Pune,Charitable trust,6592,86.6,7,7.4,4,0
+SAN,Sangli-Miraj Blood Centre,Sangli,Charitable trust,31797,82.4,8,12.0,9,0
+PUN-H,Hadapsar Seva Blood Centre,Pune,Charitable trust,38922,81.6,9,0.0,1,1744
+KAR,Karad Krishna Valley Blood Centre,Satara,Hospital-based (private),7210,70.0,10,5.5,3,0

@@ -1,0 +1,5 @@
+component,units_issued,avg_age_days,p25_days,median_days,p75_days,max_days
+FFP,31362,328.0,284.0,361.0,364.0,364.0
+PLT,35526,2.2,1.0,2.0,3.0,4.0
+PRBC,118030,19.5,9.0,19.0,30.0,41.0
+WB,17171,14.2,5.0,13.0,23.0,34.0

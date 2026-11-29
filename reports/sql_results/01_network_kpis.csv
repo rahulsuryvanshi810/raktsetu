@@ -1,0 +1,5 @@
+component,units_produced,requested,issued,unfilled,fill_rate_pct,expired,expired_pct,total_wastage_pct
+PRBC,135065,129325,120329,8996,93.0,11274,8.3,10.7
+PLT,54922,51267,35598,15669,69.4,17077,31.1,35.1
+FFP,135065,51250,51250,0,100.0,33424,24.7,28.2
+WB,19468,21058,17382,3676,82.5,1475,7.6,9.9

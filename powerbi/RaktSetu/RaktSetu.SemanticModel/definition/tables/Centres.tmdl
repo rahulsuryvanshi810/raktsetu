@@ -1,0 +1,113 @@
+table 'Centres'
+	lineageTag: b0e6a969-e213-42b0-b1ee-dba313432e61
+
+	column 'bank_id'
+		dataType: string
+		isKey
+		lineageTag: 093923de-8bab-4e3b-a628-6bfbe767dcea
+		summarizeBy: none
+		sourceColumn: bank_id
+
+	column 'bank_name'
+		dataType: string
+		lineageTag: 8d7248e2-951f-48d0-9e84-f058d5a804eb
+		summarizeBy: none
+		sourceColumn: bank_name
+
+	column 'city'
+		dataType: string
+		lineageTag: 0ab54bde-20a0-4502-ae06-809725e97977
+		summarizeBy: none
+		sourceColumn: city
+
+	column 'area'
+		dataType: string
+		lineageTag: eededb07-e623-4689-9d59-cd2a4eea04e7
+		summarizeBy: none
+		sourceColumn: area
+
+	column 'district'
+		dataType: string
+		lineageTag: 0a368ce7-dc57-4131-b8e1-daa7cbceabde
+		summarizeBy: none
+		sourceColumn: district
+
+	column 'lat'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ae9bec36-35c7-436c-9b99-62c6e61fecc0
+		summarizeBy: none
+		sourceColumn: lat
+
+	column 'lon'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5a8aaeca-1a50-4ec3-aabc-25fa3fe12e47
+		summarizeBy: none
+		sourceColumn: lon
+
+	column 'ownership'
+		dataType: string
+		lineageTag: dfed2c43-e256-46dc-8f54-86b7c7b5b2bc
+		summarizeBy: none
+		sourceColumn: ownership
+
+	column 'component_lab'
+		dataType: string
+		lineageTag: bfddc3d9-9ee3-4c2a-b94d-62046808593f
+		summarizeBy: none
+		sourceColumn: component_lab
+
+	column 'platelet_lab'
+		dataType: string
+		lineageTag: 3c9ad14c-ee0c-4eb5-acfe-db992790cebd
+		summarizeBy: none
+		sourceColumn: platelet_lab
+
+	column 'sagm'
+		dataType: string
+		lineageTag: ccc56569-f9e8-4369-a999-b735dd56cc94
+		summarizeBy: none
+		sourceColumn: sagm
+
+	column 'manager_email'
+		dataType: string
+		isHidden
+		lineageTag: 698c206f-e1a4-4e10-ad53-4dd0cf8ebc5a
+		summarizeBy: none
+		sourceColumn: manager_email
+
+	column 'storage_solution'
+		dataType: string
+		lineageTag: ecab3301-bc8f-4d29-adea-94930658663a
+		summarizeBy: none
+		sourceColumn: storage_solution
+
+	partition 'Centres' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "dim_blood_centre.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"bank_id", "bank_name", "city", "area", "district", "lat", "lon", "ownership", "component_lab", "platelet_lab", "sagm", "manager_email", "storage_solution"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"lat", "lon"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"bank_id", type text},
+				        {"bank_name", type text},
+				        {"city", type text},
+				        {"area", type text},
+				        {"district", type text},
+				        {"lat", type number},
+				        {"lon", type number},
+				        {"ownership", type text},
+				        {"component_lab", type text},
+				        {"platelet_lab", type text},
+				        {"sagm", type text},
+				        {"manager_email", type text},
+				        {"storage_solution", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,101 @@
+table 'Recommended Transfers'
+	lineageTag: 506e5a9a-b758-488d-ab73-295b344a54b8
+
+	column 'plan_date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 21813d25-6552-48a6-83ff-50113d1a85dd
+		summarizeBy: none
+		sourceColumn: plan_date
+
+	column 'from_bank_id'
+		dataType: string
+		lineageTag: 750cab75-4ccc-4bc2-a53f-8a28abf3e3fc
+		summarizeBy: none
+		sourceColumn: from_bank_id
+
+	column 'to_bank_id'
+		dataType: string
+		lineageTag: ef8c485b-c07a-40f2-add4-253b50f0fd0a
+		summarizeBy: none
+		sourceColumn: to_bank_id
+
+	column 'component'
+		dataType: string
+		lineageTag: 9f044aed-7552-4327-8262-7f7312922f83
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'blood_group'
+		dataType: string
+		lineageTag: 19985f15-ff00-4d4d-9020-59e4ff9ab5c2
+		summarizeBy: none
+		sourceColumn: blood_group
+
+	column 'units'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8181a8cc-3691-47eb-89a2-688b12c136e0
+		summarizeBy: sum
+		sourceColumn: units
+
+	column 'earliest_expiry'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 5958a499-eeea-463e-a1e8-ac6843e42caf
+		summarizeBy: none
+		sourceColumn: earliest_expiry
+
+	column 'road_km'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3e896c64-e117-4ac3-919c-4ea3e1805081
+		summarizeBy: none
+		sourceColumn: road_km
+
+	column 'from_days_of_cover'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 702cdd20-2862-48b8-88f4-ef125e9953d2
+		summarizeBy: none
+		sourceColumn: from_days_of_cover
+
+	column 'to_days_of_cover'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4d71c366-b41b-4143-8b10-550cd5704f32
+		summarizeBy: none
+		sourceColumn: to_days_of_cover
+
+	column 'reason'
+		dataType: string
+		lineageTag: ce9e1a11-fcbb-4e59-bbdd-cf7c9c96e9ec
+		summarizeBy: none
+		sourceColumn: reason
+
+	partition 'Recommended Transfers' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "recommended_transfers.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"plan_date", "from_bank_id", "to_bank_id", "component", "blood_group", "units", "earliest_expiry", "road_km", "from_days_of_cover", "to_days_of_cover", "reason"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"plan_date", "units", "earliest_expiry", "road_km", "from_days_of_cover", "to_days_of_cover"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"plan_date", type date},
+				        {"from_bank_id", type text},
+				        {"to_bank_id", type text},
+				        {"component", type text},
+				        {"blood_group", type text},
+				        {"units", Int64.Type},
+				        {"earliest_expiry", type date},
+				        {"road_km", type number},
+				        {"from_days_of_cover", type number},
+				        {"to_days_of_cover", type number},
+				        {"reason", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RaktSetu · Blood Bank Supply Chain Analytics</title>
+<meta name="description" content="Shortage and wastage of blood across 10 blood centres in western Maharashtra: stock, expiry, dengue platelets, donors, demand forecast and a network transfer policy.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 9 11.5 9 16.5A9 9 0 0 1 7 19.5C7 14.5 11 10 16 3z" fill="var(--brand)"/><path d="M11 20h10M16 15v10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <div><b>RaktSetu</b><span>Blood bank supply chain analytics · western Maharashtra</span></div>
+  </div>
+  <nav id="tabs" role="tablist">
+    <button data-page="overview" class="on">Overview</button>
+    <button data-page="stock">Stock &amp; expiry</button>
+    <button data-page="shortage">Shortages</button>
+    <button data-page="donors">Donors &amp; camps</button>
+    <button data-page="forecast">Forecast</button>
+    <button data-page="network">Network plan</button>
+    <button data-page="about">About the data</button>
+  </nav>
+  <button id="theme" class="ghost" title="Switch light / dark">◐</button>
+</header>
+
+<section class="filters" id="filters">
+  <label>Blood centre <select id="f-bank"></select></label>
+  <label>Component <select id="f-comp"></select></label>
+  <label>Period <select id="f-period">
+    <option value="all">All 24 months (Dec 2024 – Nov 2026)</option>
+    <option value="last12">Last 12 months</option>
+    <option value="prev12">Previous 12 months</option>
+  </select></label>
+  <span class="note" id="f-note"></span>
+</section>
+
+<main>
+<!-- ============================================================ overview -->
+<section class="page on" id="p-overview">
+  <div class="headline" id="ov-headline"></div>
+  <div class="tiles" id="ov-tiles"></div>
+  <div class="grid g2">
+    <div class="card wide"><h3>Short here, expired there</h3><p class="sub">Units that hospitals asked for but could not get, and units that expired on a shelf, by month</p><div class="chart" id="c-paradox"></div></div>
+    <div class="card"><h3>Fill rate by blood centre</h3><p class="sub">Share of requested units issued</p><div class="chart" id="c-bankfill"></div></div>
+  </div>
+  <div class="card"><h3>Component scorecard</h3><p class="sub">Produced, requested, issued and expired, for the filters above</p><div id="t-comp"></div></div>
+  <div class="card insights"><h3>What the data says</h3><ol id="ov-insights"></ol></div>
+</section>
+
+<!-- ============================================================ stock -->
+<section class="page" id="p-stock">
+  <div class="tiles" id="st-tiles"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Days of cover today</h3><p class="sub">Units on the shelf ÷ average daily demand, last day of data (<span id="st-comp"></span>)</p><div class="chart tall" id="c-cover"></div><div class="legend-status" id="cover-legend"></div></div>
+    <div class="card"><h3>Units on shelf, weekly average</h3><p class="sub">With average daily demand × 7 for scale</p><div class="chart tall" id="c-stock"></div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Expired units by month</h3><p class="sub">By component</p><div class="chart" id="c-expired"></div></div>
+    <div class="card"><h3>How old are red cells when issued?</h3><p class="sub">Days from collection to issue. First-expiry-first-out keeps this close to the shelf life on over-stocked shelves</p><div class="chart" id="c-age"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ shortage -->
+<section class="page" id="p-shortage">
+  <div class="tiles" id="sh-tiles"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Units short by patient category</h3><p class="sub">Requested but not issued</p><div class="chart" id="c-cat"></div></div>
+    <div class="card"><h3>Fill rate by blood group</h3><p class="sub">Rh-negative patients are short far more often</p><div class="chart" id="c-group"></div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Fill rate by calendar month</h3><p class="sub">Platelets fall with dengue (Sep–Nov); red cells with the summer camp gap (May–Jun)</p><div class="chart" id="c-season"></div></div>
+    <div class="card"><h3>Hospitals</h3><p class="sub">Sorted by fill rate, lowest first</p><div id="t-hosp" class="scroll"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ donors -->
+<section class="page" id="p-donors">
+  <div class="tiles" id="dn-tiles"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Bags collected by month</h3><p class="sub">Camps vs walk-in donors</p><div class="chart" id="c-don"></div></div>
+    <div class="card"><h3>Which camps are worth organising?</h3><p class="sub">Average bags collected per camp, and deferral rate</p><div class="chart" id="c-camps"></div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Do first-time donors come back?</h3><p class="sub">% of each quarter's new donors who gave again, by quarters since the first donation (all centres)</p><div class="chart tall" id="c-cohort"></div></div>
+    <div class="card"><h3>Who to call first</h3><p class="sub" id="recall-sub"></p><div id="t-recall" class="scroll"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ forecast -->
+<section class="page" id="p-forecast">
+  <div class="tiles" id="fc-tiles"></div>
+  <div class="card"><h3>Weekly demand: actual, back-test and the next 8 weeks</h3><p class="sub" id="fc-sub"></p><div class="chart tall" id="c-fc"></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>Back-test error by method (WAPE, lower is better)</h3><p class="sub">Last 13 weeks, the 2026 dengue peak, all 23 centre × component series</p><div class="chart" id="c-wape"></div></div>
+    <div class="card"><h3>Why the simple model wins</h3><div class="prose" id="fc-why"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ network -->
+<section class="page" id="p-network">
+  <div class="tiles" id="nw-tiles"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Units short each month: today vs network policy</h3><p class="sub">Same donations, same requests; only the rules change</p><div class="chart" id="c-scen"></div></div>
+    <div class="card"><h3>Blood centres and tonight's transfers</h3><p class="sub">Placed by latitude/longitude (Pune centres nudged apart). Colour = red-cell days of cover today; arrows = tonight's recommended moves</p><div class="chart tall" id="c-map"></div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Tonight's transfer plan</h3><p class="sub" id="plan-sub"></p><div id="t-plan" class="scroll"></div></div>
+    <div class="card"><h3>The policy, by component</h3><div id="t-scen"></div><div class="prose" id="nw-policy"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ about -->
+<section class="page" id="p-about">
+  <div class="card prose" id="about"></div>
+</section>
+</main>
+<footer>RaktSetu · synthetic data generated from documented rules · built by Rahul Suryavanshi · <a href="https://github.com/rahulsuryvanshi810/raktsetu">source on GitHub</a></footer>
+<div id="tip" class="tip" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

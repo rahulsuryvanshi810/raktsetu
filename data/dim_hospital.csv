@@ -1,0 +1,41 @@
+hospital_id,hospital_name,city,bank_id,ownership,beds,thalassaemia_daycare,oncology,distance_to_bank_km
+H01,Pune General Hospital,Pune,PUN-C,Government,380,True,False,8.2
+H02,Pune Multispeciality Hospital,Pune,PUN-C,Private,248,False,True,5.4
+H03,Pune Maternity & Child Hospital,Pune,PUN-C,Trust,115,False,False,9.8
+H04,Pune Trauma & Ortho Centre,Pune,PUN-C,Private,101,False,False,3.4
+H05,Pune Cancer & Research Hospital,Pune,PUN-C,Trust,157,False,True,4.6
+H06,Pune General Hospital,Pune,PUN-H,Government,479,True,False,11.2
+H07,Pune Multispeciality Hospital,Pune,PUN-H,Private,260,False,True,9.4
+H08,Pune Maternity & Child Hospital,Pune,PUN-H,Trust,121,False,False,10.2
+H09,Pune Trauma & Ortho Centre,Pune,PUN-H,Private,89,False,False,5.1
+H10,Pimpri-Chinchwad General Hospital,Pimpri-Chinchwad,PCMC,Government,392,True,False,3.9
+H11,Pimpri-Chinchwad Multispeciality Hospital,Pimpri-Chinchwad,PCMC,Private,252,False,True,6.0
+H12,Pimpri-Chinchwad Maternity & Child Hospital,Pimpri-Chinchwad,PCMC,Trust,126,False,False,1.6
+H13,Pimpri-Chinchwad Trauma & Ortho Centre,Pimpri-Chinchwad,PCMC,Private,89,False,False,5.3
+H14,Pimpri-Chinchwad Cancer & Research Hospital,Pimpri-Chinchwad,PCMC,Trust,136,False,True,7.7
+H15,Baramati General Hospital,Baramati,BAR,Government,227,False,False,4.6
+H16,Baramati Multispeciality Hospital,Baramati,BAR,Private,126,False,True,10.7
+H17,Baramati Maternity & Child Hospital,Baramati,BAR,Trust,72,False,False,7.9
+H18,Kolhapur General Hospital,Kolhapur,KOP,Government,400,True,False,11.4
+H19,Kolhapur Multispeciality Hospital,Kolhapur,KOP,Private,255,False,True,6.0
+H20,Kolhapur Maternity & Child Hospital,Kolhapur,KOP,Trust,134,False,False,4.9
+H21,Kolhapur Trauma & Ortho Centre,Kolhapur,KOP,Private,95,False,False,4.8
+H22,Kolhapur Cancer & Research Hospital,Kolhapur,KOP,Trust,139,False,True,8.9
+H23,Ichalkaranji General Hospital,Ichalkaranji,ICH,Government,212,False,False,6.7
+H24,Ichalkaranji Multispeciality Hospital,Ichalkaranji,ICH,Private,141,False,True,3.5
+H25,Ichalkaranji Maternity & Child Hospital,Ichalkaranji,ICH,Trust,71,False,False,7.3
+H26,Sangli General Hospital,Sangli,SAN,Government,435,True,False,5.4
+H27,Sangli Multispeciality Hospital,Sangli,SAN,Private,244,False,True,6.7
+H28,Sangli Maternity & Child Hospital,Sangli,SAN,Trust,119,False,False,8.6
+H29,Sangli Trauma & Ortho Centre,Sangli,SAN,Private,92,False,False,5.9
+H30,Satara General Hospital,Satara,SAT,Government,357,True,False,9.8
+H31,Satara Multispeciality Hospital,Satara,SAT,Private,251,False,True,4.9
+H32,Satara Maternity & Child Hospital,Satara,SAT,Trust,120,False,False,2.5
+H33,Satara Trauma & Ortho Centre,Satara,SAT,Private,101,False,False,11.9
+H34,Karad General Hospital,Karad,KAR,Government,200,False,False,5.3
+H35,Karad Multispeciality Hospital,Karad,KAR,Private,147,False,True,4.8
+H36,Karad Maternity & Child Hospital,Karad,KAR,Trust,67,False,False,5.9
+H37,Solapur General Hospital,Solapur,SOL,Government,455,True,False,11.6
+H38,Solapur Multispeciality Hospital,Solapur,SOL,Private,279,False,True,8.0
+H39,Solapur Maternity & Child Hospital,Solapur,SOL,Trust,108,False,False,11.4
+H40,Solapur Trauma & Ortho Centre,Solapur,SOL,Private,77,False,False,4.6

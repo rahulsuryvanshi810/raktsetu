@@ -1,0 +1,84 @@
+table 'Hospitals'
+	lineageTag: 696608aa-ee49-4329-884a-7b28550a1b46
+
+	column 'hospital_id'
+		dataType: string
+		isKey
+		lineageTag: bc2cbb0d-dd33-4cc7-ab7f-089acd5f4822
+		summarizeBy: none
+		sourceColumn: hospital_id
+
+	column 'hospital_name'
+		dataType: string
+		lineageTag: 28c13091-444d-410b-bf87-e362cf8d446a
+		summarizeBy: none
+		sourceColumn: hospital_name
+
+	column 'city'
+		dataType: string
+		lineageTag: 61ee411a-1bac-47a7-b386-f7a4c991603f
+		summarizeBy: none
+		sourceColumn: city
+
+	column 'bank_id'
+		dataType: string
+		lineageTag: 787f2425-dbcc-4477-89e9-db0adf465290
+		summarizeBy: none
+		sourceColumn: bank_id
+
+	column 'ownership'
+		dataType: string
+		lineageTag: eb1fa9f2-d10b-41d0-b317-347038f16a81
+		summarizeBy: none
+		sourceColumn: ownership
+
+	column 'beds'
+		dataType: int64
+		formatString: 0
+		lineageTag: d20eac17-4e20-4d1a-9983-36e375d66ed4
+		summarizeBy: none
+		sourceColumn: beds
+
+	column 'thalassaemia_daycare'
+		dataType: string
+		lineageTag: 39118497-3a43-42ba-9f0f-06cbcb9bc326
+		summarizeBy: none
+		sourceColumn: thalassaemia_daycare
+
+	column 'oncology'
+		dataType: string
+		lineageTag: 6601ddd0-3170-4437-a8f7-ef5a060edf5b
+		summarizeBy: none
+		sourceColumn: oncology
+
+	column 'distance_to_bank_km'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 11c58ef0-dd46-4c09-8752-87aa5408f9ac
+		summarizeBy: none
+		sourceColumn: distance_to_bank_km
+
+	partition 'Hospitals' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "dim_hospital.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"hospital_id", "hospital_name", "city", "bank_id", "ownership", "beds", "thalassaemia_daycare", "oncology", "distance_to_bank_km"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"beds", "distance_to_bank_km"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"hospital_id", type text},
+				        {"hospital_name", type text},
+				        {"city", type text},
+				        {"bank_id", type text},
+				        {"ownership", type text},
+				        {"beds", Int64.Type},
+				        {"thalassaemia_daycare", type text},
+				        {"oncology", type text},
+				        {"distance_to_bank_km", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

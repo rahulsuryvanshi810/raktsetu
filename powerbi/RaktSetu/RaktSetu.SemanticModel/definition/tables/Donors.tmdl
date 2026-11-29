@@ -1,0 +1,156 @@
+table 'Donors'
+	lineageTag: 59e4b671-4774-4c58-85f8-bc16f7860b50
+
+	column 'donor_id'
+		dataType: int64
+		formatString: 0
+		isKey
+		lineageTag: adf4e62d-6651-429e-8268-690ba43825b5
+		summarizeBy: none
+		sourceColumn: donor_id
+
+	column 'gender'
+		dataType: string
+		lineageTag: 54c63cd8-8945-4f27-97fa-2d8dfb2ca025
+		summarizeBy: none
+		sourceColumn: gender
+
+	column 'age_at_registration'
+		dataType: int64
+		formatString: 0
+		lineageTag: e08596db-1d87-4966-8710-d430f071d879
+		summarizeBy: none
+		sourceColumn: age_at_registration
+
+	column 'blood_group'
+		dataType: string
+		lineageTag: 94a1875d-2db6-4edb-82de-ffccf86c2ca2
+		summarizeBy: none
+		sourceColumn: blood_group
+
+	column 'home_bank_id'
+		dataType: string
+		lineageTag: 09cb3942-43f5-4a85-bbc9-f87af668a617
+		summarizeBy: none
+		sourceColumn: home_bank_id
+
+	column 'first_donor_type'
+		dataType: string
+		lineageTag: 587ef344-6f3f-420c-98b8-e4cc1bc044fc
+		summarizeBy: none
+		sourceColumn: first_donor_type
+
+	column 'first_channel'
+		dataType: string
+		lineageTag: 6fb78271-504d-481f-8953-5b63ba81edd9
+		summarizeBy: none
+		sourceColumn: first_channel
+
+	column 'registered_on'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 1d9af659-82ec-4f2d-bbf6-e16f9b3080d5
+		summarizeBy: none
+		sourceColumn: registered_on
+
+	column 'first_donation_date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 30a900ad-939b-462d-a645-f129629c2ae3
+		summarizeBy: none
+		sourceColumn: first_donation_date
+
+	column 'last_donation_date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 6fa17735-b572-43d0-8b5c-ea6a41357e8c
+		summarizeBy: none
+		sourceColumn: last_donation_date
+
+	column 'donations'
+		dataType: int64
+		formatString: 0
+		lineageTag: ce777f00-ecf2-4e76-8519-7ff4006ed6e3
+		summarizeBy: sum
+		sourceColumn: donations
+
+	column 'visits'
+		dataType: int64
+		formatString: 0
+		lineageTag: f0b5156b-b82c-4074-afd5-dea589d7fd6c
+		summarizeBy: sum
+		sourceColumn: visits
+
+	column 'age_band'
+		dataType: string
+		lineageTag: 3270e4fa-abae-4f43-bcae-8081bdf070aa
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column 'days_since_last'
+		dataType: int64
+		formatString: 0
+		lineageTag: f2e9702d-11e9-4daa-ae69-81a35d3d9e56
+		summarizeBy: none
+		sourceColumn: days_since_last
+
+	column 'eligible_on'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 9f871ce7-5487-4d4f-abb7-a385aa0b7b14
+		summarizeBy: none
+		sourceColumn: eligible_on
+
+	column 'eligible_now'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fe771d6-d917-4793-a9d3-c2e6505cc686
+		summarizeBy: none
+		sourceColumn: eligible_now
+
+	column 'segment'
+		dataType: string
+		lineageTag: 81d2c7de-4ce1-4b90-a669-7833b841d0a0
+		summarizeBy: none
+		sourceColumn: segment
+
+	column 'returned_within_12m'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5380b904-688c-4015-aab9-7e494f2d4796
+		summarizeBy: none
+		sourceColumn: returned_within_12m
+
+	partition 'Donors' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "dim_donor.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"donor_id", "gender", "age_at_registration", "blood_group", "home_bank_id", "first_donor_type", "first_channel", "registered_on", "first_donation_date", "last_donation_date", "donations", "visits", "age_band", "days_since_last", "eligible_on", "eligible_now", "segment", "returned_within_12m"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"donor_id", "age_at_registration", "registered_on", "first_donation_date", "last_donation_date", "donations", "visits", "days_since_last", "eligible_on", "eligible_now", "returned_within_12m"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"donor_id", Int64.Type},
+				        {"gender", type text},
+				        {"age_at_registration", Int64.Type},
+				        {"blood_group", type text},
+				        {"home_bank_id", type text},
+				        {"first_donor_type", type text},
+				        {"first_channel", type text},
+				        {"registered_on", type date},
+				        {"first_donation_date", type date},
+				        {"last_donation_date", type date},
+				        {"donations", Int64.Type},
+				        {"visits", Int64.Type},
+				        {"age_band", type text},
+				        {"days_since_last", Int64.Type},
+				        {"eligible_on", type date},
+				        {"eligible_now", Int64.Type},
+				        {"segment", type text},
+				        {"returned_within_12m", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

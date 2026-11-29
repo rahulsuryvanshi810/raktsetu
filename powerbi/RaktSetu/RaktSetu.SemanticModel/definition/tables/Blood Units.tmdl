@@ -1,0 +1,131 @@
+table 'Blood Units'
+	lineageTag: 9132b63e-f162-47e4-a9c3-49e03602f8ac
+
+	column 'unit_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 366eb16f-508e-4ad7-b7c9-3acfe059a0ee
+		summarizeBy: none
+		sourceColumn: unit_id
+
+	column 'donation_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: e27a984d-6548-41d0-bfcd-9eb1a7cad415
+		summarizeBy: none
+		sourceColumn: donation_id
+
+	column 'bank_id'
+		dataType: string
+		lineageTag: 24933b83-7577-40a9-a491-f0b2ea1fca65
+		summarizeBy: none
+		sourceColumn: bank_id
+
+	column 'component'
+		dataType: string
+		lineageTag: beb79919-3f22-4af8-a3be-d01d43cf2fde
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'blood_group'
+		dataType: string
+		lineageTag: bf3c4c06-4343-48bc-89fa-6a688fb5d27b
+		summarizeBy: none
+		sourceColumn: blood_group
+
+	column 'collected_date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 956269f0-e5d7-4875-adad-d6c795a76d79
+		summarizeBy: none
+		sourceColumn: collected_date
+
+	column 'expiry_date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: ff50bde4-3825-47b8-9cab-cc97663f1c97
+		summarizeBy: none
+		sourceColumn: expiry_date
+
+	column 'status'
+		dataType: string
+		lineageTag: 7e570ddf-8270-40a8-a369-b584ff5e9ff0
+		summarizeBy: none
+		sourceColumn: status
+
+	column 'status_date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: dc713d96-0c0f-4195-817a-f08a1745d6d8
+		summarizeBy: none
+		sourceColumn: status_date
+
+	column 'current_bank_id'
+		dataType: string
+		lineageTag: 28f49481-a0a0-4dc4-a720-9bdf1c11f735
+		summarizeBy: none
+		sourceColumn: current_bank_id
+
+	column 'line_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 98ae4334-6c12-4ce8-ae34-0454cac5b68c
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column 'was_transferred'
+		dataType: int64
+		formatString: 0
+		lineageTag: 988c24c9-61b1-4d22-a280-1c4510435a10
+		summarizeBy: none
+		sourceColumn: was_transferred
+
+	column 'source'
+		dataType: string
+		lineageTag: 405cacec-8774-49a9-b7d2-1e02ff01cf99
+		summarizeBy: none
+		sourceColumn: source
+
+	column 'age_at_outcome_days'
+		dataType: int64
+		formatString: 0
+		lineageTag: f143262f-dc5c-4eed-8da0-365bf89897b9
+		summarizeBy: none
+		sourceColumn: age_at_outcome_days
+
+	column 'issued_to_group'
+		dataType: string
+		lineageTag: 1d53434b-b881-49b9-ae27-0da702f06b90
+		summarizeBy: none
+		sourceColumn: issued_to_group
+
+	partition 'Blood Units' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "fact_blood_unit.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"unit_id", "donation_id", "bank_id", "component", "blood_group", "collected_date", "expiry_date", "status", "status_date", "current_bank_id", "line_id", "was_transferred", "source", "age_at_outcome_days", "issued_to_group"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"unit_id", "donation_id", "collected_date", "expiry_date", "status_date", "line_id", "was_transferred", "age_at_outcome_days"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"unit_id", Int64.Type},
+				        {"donation_id", Int64.Type},
+				        {"bank_id", type text},
+				        {"component", type text},
+				        {"blood_group", type text},
+				        {"collected_date", type date},
+				        {"expiry_date", type date},
+				        {"status", type text},
+				        {"status_date", type date},
+				        {"current_bank_id", type text},
+				        {"line_id", Int64.Type},
+				        {"was_transferred", Int64.Type},
+				        {"source", type text},
+				        {"age_at_outcome_days", Int64.Type},
+				        {"issued_to_group", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

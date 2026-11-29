@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build='2024.2.0 (20242.24.0807.0327)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption="p.Target Fill Rate" datatype='real' name="[p.Target Fill Rate]" param-domain-type='range' role='measure' type='quantitative' value='0.9'>
+        <calculation class='tableau' formula='0.9' />
+        <range granularity='0.01' max='1.0' min='0.7' />
+      </column>
+      <column caption="p.Top N" datatype='integer' name="[p.Top N]" param-domain-type='range' role='measure' type='quantitative' value='10'>
+        <calculation class='tableau' formula='10' />
+        <range granularity='1' max='40' min='5' />
+      </column>
+      <column caption="p.Metric" datatype='string' name="[p.Metric]" param-domain-type='list' role='measure' type='nominal' value='"Units short"'>
+        <calculation class='tableau' formula='"Units short"' />
+        <members>
+          <member value='"Units short"' />
+          <member value='"Units requested"' />
+          <member value='"Fill rate"' />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption='Blood requests' inline='true' name='federated.rs0001' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='requests_flat' name='textscan.rs0001'>
+            <connection class='textscan' directory="C:/Users/Rahul/projects/GitHub-Projects/raktsetu/tableau" filename='requests_flat.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.rs0001' name='requests_flat.csv' table='[requests_flat#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name='line_id' ordinal='0' />
+            <column datatype='date' name='request_date' ordinal='1' />
+            <column datatype='date' name='month' ordinal='2' />
+            <column datatype='string' name='bank_id' ordinal='3' />
+            <column datatype='string' name='bank_name' ordinal='4' />
+            <column datatype='string' name='district' ordinal='5' />
+            <column datatype='string' name='hospital_name' ordinal='6' />
+            <column datatype='string' name='patient_category' ordinal='7' />
+            <column datatype='string' name='urgency' ordinal='8' />
+            <column datatype='string' name='component' ordinal='9' />
+            <column datatype='string' name='component_name' ordinal='10' />
+            <column datatype='string' name='patient_group' ordinal='11' />
+            <column datatype='string' name='rh' ordinal='12' />
+            <column datatype='integer' name='units_requested' ordinal='13' />
+            <column datatype='integer' name='units_issued' ordinal='14' />
+            <column datatype='integer' name='units_unfilled' ordinal='15' />
+            <column datatype='integer' name='units_substituted' ordinal='16' />
+            <column datatype='integer' name='units_via_transfer' ordinal='17' />
+            <column datatype='integer' name='tat_minutes' ordinal='18' />
+            <column datatype='string' name='fill_status' ordinal='19' />
+            <column datatype='real' name='lat' ordinal='20' />
+            <column datatype='real' name='lon' ordinal='21' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="bold name** + code block below and writes it into&#10;`RaktSetu.twb`, so the workbook opens with all of them ready. Data source: `requests_flat.csv`&#10;(one row per request line, joined to centre, hospital, component and blood group).&#10;&#10;Parameters: `p.Target Fill Rate` (0.70-1.00, default 0.90), `p.Top N` (5-40), `p.Metric`&#10;(Units short / Units requested / Fill rate).&#10;&#10;## Basic aggregates&#10;&#10;" datatype='real' name="[bold name** + code block below and writes it into&#10;`RaktSetu.twb`, so the workbook opens with all of them ready. Data source: `requests_flat.csv`&#10;(one row per request line, joined to centre, hospital, component and blood group).&#10;&#10;Parameters: `p.Target Fill Rate` (0.70-1.00, default 0.90), `p.Top N` (5-40), `p.Metric`&#10;(Units short / Units requested / Fill rate).&#10;&#10;## Basic aggregates&#10;&#10;]" role='measure' type='quantitative'>
+        <calculation class='tableau' formula="SUM([units_issued]) / SUM([units_requested])" />
+      </column>
+      <column caption="Units Short" datatype='real' name="[Units Short]" role='measure' type='quantitative'>
+        <calculation class='tableau' formula="SUM([units_requested]) - SUM([units_issued])" />
+      </column>
+      <column caption="Substitution Rate" datatype='real' name="[Substitution Rate]" role='measure' type='quantitative'>
+        <calculation class='tableau' formula="SUM([units_substituted]) / SUM([units_issued])" />
+      </column>
+      <column caption="Transfer Share" datatype='real' name="[Transfer Share]" role='measure' type='quantitative'>
+        <calculation class='tableau' formula="SUM([units_via_transfer]) / SUM([units_issued])" />
+      </column>
+      <column caption="Median Emergency TAT" datatype='real' name="[Median Emergency TAT]" role='measure' type='quantitative'>
+        <calculation class='tableau' formula='MEDIAN(IF [urgency] = "Emergency" THEN [tat_minutes] END)' />
+      </column>
+      <column caption="Is Emergency" datatype='boolean' name="[Is Emergency]" role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[urgency] = "Emergency"' />
+      </column>
+      <column caption="Dengue Season" datatype='boolean' name="[Dengue Season]" role='dimension' type='nominal'>
+        <calculation class='tableau' formula="MONTH([request_date]) &gt;= 8 AND MONTH([request_date]) &lt;= 11" />
+      </column>
+      <column caption="Season" datatype='string' name="[Season]" role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF MONTH([request_date]) &gt;= 4 AND MONTH([request_date]) &lt;= 6 THEN "Summer lean (Apr-Jun)"&#10;ELSEIF MONTH([request_date]) &gt;= 8 AND MONTH([request_date]) &lt;= 11 THEN "Dengue season (Aug-Nov)"&#10;ELSE "Regular" END' />
+      </column>
+      <column caption="Centre Share of Demand" datatype='real' name="[Centre Share of Demand]" role='measure' type='quantitative'>
+        <calculation class='tableau' formula="SUM([units_requested]) / MIN({FIXED : SUM([units_requested])})" />
+      </column>
+      <column caption="Hospital Fill Rate (LOD)" datatype='real' name="[Hospital Fill Rate (LOD)]" role='measure' type='quantitative'>
+        <calculation class='tableau' formula="{FIXED [hospital_name] : SUM([units_issued]) / SUM([units_requested])}" />
+      </column>
+      <column caption="Fill Gap vs Network" datatype='real' name="[Fill Gap vs Network]" role='measure' type='quantitative'>
+        <calculation class='tableau' formula="SUM([units_issued]) / SUM([units_requested]) - MIN({FIXED : SUM([units_issued]) / SUM([units_requested])})" />
+      </column>
+      <column caption="Below Target Fill" datatype='boolean' name="[Below Target Fill]" role='dimension' type='nominal'>
+        <calculation class='tableau' formula="SUM([units_issued]) / SUM([units_requested]) &lt; [Parameters].[p.Target Fill Rate]" />
+      </column>
+      <column caption="Selected Metric" datatype='real' name="[Selected Metric]" role='measure' type='quantitative'>
+        <calculation class='tableau' formula='CASE [Parameters].[p.Metric]&#10;WHEN "Units short" THEN SUM([units_requested]) - SUM([units_issued])&#10;WHEN "Units requested" THEN SUM([units_requested])&#10;ELSE SUM([units_issued]) / SUM([units_requested])&#10;END' />
+      </column>
+      <column caption="Fill Rate Rank" datatype='integer' name="[Fill Rate Rank]" role='measure' type='quantitative'>
+        <calculation class='tableau' formula="RANK(SUM([units_issued]) / SUM([units_requested]))" />
+      </column>
+      <column caption="Running Units Short" datatype='real' name="[Running Units Short]" role='measure' type='quantitative'>
+        <calculation class='tableau' formula="RUNNING_SUM(SUM([units_requested]) - SUM([units_issued]))" />
+      </column>
+      <column caption="Fill Rate vs Same Month Last Year" datatype='real' name="[Fill Rate vs Same Month Last Year]" role='measure' type='quantitative'>
+        <calculation class='tableau' formula="SUM([units_issued]) / SUM([units_requested]) - LOOKUP(SUM([units_issued]) / SUM([units_requested]), -12)" />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Start here - drag fields from the Data pane'>
+      <table>
+        <view>
+          <datasources />
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{9191B363-4E2D-4645-ADC7-CAC7FD72B050}' />
+    </worksheet>
+  </worksheets>
+</workbook>

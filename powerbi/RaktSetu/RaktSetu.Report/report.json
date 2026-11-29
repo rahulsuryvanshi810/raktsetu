@@ -1,0 +1,724 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {\"customTheme\": {\"name\": \"raktsetu_theme.json\", \"version\": \"5.43\", \"type\": 2}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useStylableVisualContainerHeader\": true}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "name": "RegisteredResources",
+        "type": 1,
+        "items": [
+          {
+            "name": "raktsetu_theme.json",
+            "path": "raktsetu_theme.json",
+            "type": 202
+          }
+        ],
+        "disabled": false
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "ReportSection1",
+      "displayName": "1 Network overview",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 0,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 14,
+          "z": 0,
+          "width": 330,
+          "height": 62,
+          "config": "{\"name\": \"adate\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 14, \"z\": 0, \"width\": 330, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Date.Date\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Date\"}, \"Name\": \"Date.Date\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Period'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 360,
+          "y": 14,
+          "z": 0,
+          "width": 300,
+          "height": 62,
+          "config": "{\"name\": \"abank\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 360, \"y\": 14, \"z\": 0, \"width\": 300, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Centres.bank_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Centres\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"bank_name\"}, \"Name\": \"Centres.bank_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Blood centre'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 670,
+          "y": 14,
+          "z": 0,
+          "width": 290,
+          "height": 62,
+          "config": "{\"name\": \"ax0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 670, \"y\": 14, \"z\": 0, \"width\": 290, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Components.component_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Components\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"component_name\"}, \"Name\": \"Components.component_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Component'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"ac0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Units Requested\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Units Requested\"}, \"Name\": \"_Measures.Units Requested\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units requested'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 228,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"ac1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 228, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Fill Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fill Rate %\"}, \"Name\": \"_Measures.Fill Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fill rate'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 437,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"ac2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 437, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Units Unfilled\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Units Unfilled\"}, \"Name\": \"_Measures.Units Unfilled\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units short'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 645,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"ac3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 645, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Units Expired\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Units Expired\"}, \"Name\": \"_Measures.Units Expired\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units expired'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 853,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"ac4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 853, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Wastage %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Wastage %\"}, \"Name\": \"_Measures.Wastage %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Wastage (of produced)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1062,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"ac5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1062, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Emergency Fill Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Emergency Fill Rate %\"}, \"Name\": \"_Measures.Emergency Fill Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Emergency fill rate'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 196,
+          "z": 0,
+          "width": 760,
+          "height": 300,
+          "config": "{\"name\": \"aline\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 196, \"z\": 0, \"width\": 760, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Date.Month Start\"}], \"Y\": [{\"queryRef\": \"_Measures.Units Unfilled\"}, {\"queryRef\": \"_Measures.Units Expired\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Month Start\"}, \"Name\": \"Date.Month Start\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Units Unfilled\"}, \"Name\": \"_Measures.Units Unfilled\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Units Expired\"}, \"Name\": \"_Measures.Units Expired\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Short here, expired there: units short vs units expired by month'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 796,
+          "y": 196,
+          "z": 0,
+          "width": 464,
+          "height": 300,
+          "config": "{\"name\": \"abank\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 796, \"y\": 196, \"z\": 0, \"width\": 464, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Centres.bank_name\"}], \"Y\": [{\"queryRef\": \"_Measures.Fill Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Centres\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"bank_name\"}, \"Name\": \"Centres.bank_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Fill Rate %\"}, \"Name\": \"_Measures.Fill Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fill rate by blood centre'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 512,
+          "z": 0,
+          "width": 1240,
+          "height": 192,
+          "config": "{\"name\": \"atab\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 512, \"z\": 0, \"width\": 1240, \"height\": 192}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Centres.bank_name\"}, {\"queryRef\": \"Centres.district\"}, {\"queryRef\": \"_Measures.Units Requested\"}, {\"queryRef\": \"_Measures.Fill Rate %\"}, {\"queryRef\": \"_Measures.Units Unfilled\"}, {\"queryRef\": \"_Measures.Units Produced\"}, {\"queryRef\": \"_Measures.Expiry Rate %\"}, {\"queryRef\": \"_Measures.Wasted Value (\\u20b9)\"}, {\"queryRef\": \"_Measures.Units via Transfer\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Centres\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"bank_name\"}, \"Name\": \"Centres.bank_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"district\"}, \"Name\": \"Centres.district\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Units Requested\"}, \"Name\": \"_Measures.Units Requested\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Fill Rate %\"}, \"Name\": \"_Measures.Fill Rate %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Units Unfilled\"}, \"Name\": \"_Measures.Units Unfilled\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Units Produced\"}, \"Name\": \"_Measures.Units Produced\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Expiry Rate %\"}, \"Name\": \"_Measures.Expiry Rate %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Wasted Value (\\u20b9)\"}, \"Name\": \"_Measures.Wasted Value (\\u20b9)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Units via Transfer\"}, \"Name\": \"_Measures.Units via Transfer\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Centre scorecard'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "2 Stock & expiry",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 1,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 14,
+          "z": 0,
+          "width": 300,
+          "height": 62,
+          "config": "{\"name\": \"bbank\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 14, \"z\": 0, \"width\": 300, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Centres.bank_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Centres\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"bank_name\"}, \"Name\": \"Centres.bank_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Blood centre'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 330,
+          "y": 14,
+          "z": 0,
+          "width": 290,
+          "height": 62,
+          "config": "{\"name\": \"bcomp\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 330, \"y\": 14, \"z\": 0, \"width\": 290, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Components.component_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Components\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"component_name\"}, \"Name\": \"Components.component_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Component'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 630,
+          "y": 14,
+          "z": 0,
+          "width": 290,
+          "height": 62,
+          "config": "{\"name\": \"bsafe\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 630, \"y\": 14, \"z\": 0, \"width\": 290, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Safety Stock Days.Safety Stock Days\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Safety Stock Days\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Safety Stock Days\"}, \"Name\": \"Safety Stock Days.Safety Stock Days\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Safety stock target (days)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"bc0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Stock on Shelf\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Stock on Shelf\"}, \"Name\": \"_Measures.Stock on Shelf\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units on shelf (last day)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 270,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"bc1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Days of Cover\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Days of Cover\"}, \"Name\": \"_Measures.Days of Cover\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Days of cover'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"bc2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Expiring in 48h\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Expiring in 48h\"}, \"Name\": \"_Measures.Expiring in 48h\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Expiring in 48 h'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 770,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"bc3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Shelves Below Safety Stock\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Shelves Below Safety Stock\"}, \"Name\": \"_Measures.Shelves Below Safety Stock\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Shelves below target'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1020,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"bc4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Units Needed for Safety Stock\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Units Needed for Safety Stock\"}, \"Name\": \"_Measures.Units Needed for Safety Stock\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units needed to reach target'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 196,
+          "z": 0,
+          "width": 620,
+          "height": 300,
+          "config": "{\"name\": \"bmat\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 196, \"z\": 0, \"width\": 620, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"Centres.bank_name\"}], \"Columns\": [{\"queryRef\": \"Blood Groups.blood_group\"}], \"Values\": [{\"queryRef\": \"_Measures.Days of Cover\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Centres\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Blood Groups\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"bank_name\"}, \"Name\": \"Centres.bank_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"blood_group\"}, \"Name\": \"Blood Groups.blood_group\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Days of Cover\"}, \"Name\": \"_Measures.Days of Cover\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Days of cover: centre x blood group (last day)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 656,
+          "y": 196,
+          "z": 0,
+          "width": 604,
+          "height": 300,
+          "config": "{\"name\": \"btrend\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 656, \"y\": 196, \"z\": 0, \"width\": 604, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Date.Week Start\"}], \"Y\": [{\"queryRef\": \"_Measures.Avg Units on Shelf\"}], \"Series\": [{\"queryRef\": \"Components.component_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"Components\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Week Start\"}, \"Name\": \"Date.Week Start\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Avg Units on Shelf\"}, \"Name\": \"_Measures.Avg Units on Shelf\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"component_name\"}, \"Name\": \"Components.component_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average units on shelf by week'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 512,
+          "z": 0,
+          "width": 620,
+          "height": 192,
+          "config": "{\"name\": \"bexp\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 512, \"z\": 0, \"width\": 620, \"height\": 192}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Date.Month Start\"}], \"Y\": [{\"queryRef\": \"_Measures.Units Expired\"}], \"Series\": [{\"queryRef\": \"Components.component\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"Components\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Month Start\"}, \"Name\": \"Date.Month Start\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Units Expired\"}, \"Name\": \"_Measures.Units Expired\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"component\"}, \"Name\": \"Components.component\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units expired by month'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 656,
+          "y": 512,
+          "z": 0,
+          "width": 604,
+          "height": 192,
+          "config": "{\"name\": \"bage\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 656, \"y\": 512, \"z\": 0, \"width\": 604, \"height\": 192}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Components.component_name\"}], \"Y\": [{\"queryRef\": \"_Measures.Median Age at Issue (days)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Components\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"component_name\"}, \"Name\": \"Components.component_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Median Age at Issue (days)\"}, \"Name\": \"_Measures.Median Age at Issue (days)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Median age at issue (FEFO check)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection3",
+      "displayName": "3 Shortages",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 2,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 14,
+          "z": 0,
+          "width": 330,
+          "height": 62,
+          "config": "{\"name\": \"cdate\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 14, \"z\": 0, \"width\": 330, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Date.Date\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Date\"}, \"Name\": \"Date.Date\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Period'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 360,
+          "y": 14,
+          "z": 0,
+          "width": 300,
+          "height": 62,
+          "config": "{\"name\": \"cbank\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 360, \"y\": 14, \"z\": 0, \"width\": 300, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Centres.bank_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Centres\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"bank_name\"}, \"Name\": \"Centres.bank_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Blood centre'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 670,
+          "y": 14,
+          "z": 0,
+          "width": 290,
+          "height": 62,
+          "config": "{\"name\": \"cx0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 670, \"y\": 14, \"z\": 0, \"width\": 290, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Components.component_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Components\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"component_name\"}, \"Name\": \"Components.component_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Component'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"cc0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Units Unfilled\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Units Unfilled\"}, \"Name\": \"_Measures.Units Unfilled\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units short'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 228,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"cc1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 228, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Rh Negative Fill Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Rh Negative Fill Rate %\"}, \"Name\": \"_Measures.Rh Negative Fill Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Rh-negative fill'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 437,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"cc2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 437, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Rh Positive Fill Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Rh Positive Fill Rate %\"}, \"Name\": \"_Measures.Rh Positive Fill Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Rh-positive fill'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 645,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"cc3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 645, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.O Neg Given to Other Groups %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"O Neg Given to Other Groups %\"}, \"Name\": \"_Measures.O Neg Given to Other Groups %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'O-neg given to others'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 853,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"cc4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 853, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Thalassaemia Short Visits %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Thalassaemia Short Visits %\"}, \"Name\": \"_Measures.Thalassaemia Short Visits %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Thalassaemia visits short'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1062,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"cc5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1062, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Median TAT Emergency (min)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Median TAT Emergency (min)\"}, \"Name\": \"_Measures.Median TAT Emergency (min)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Median emergency TAT (min)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 196,
+          "z": 0,
+          "width": 410,
+          "height": 300,
+          "config": "{\"name\": \"ccat\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 196, \"z\": 0, \"width\": 410, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Requests.patient_category\"}], \"Y\": [{\"queryRef\": \"_Measures.Units Unfilled\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Requests\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"patient_category\"}, \"Name\": \"Requests.patient_category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Units Unfilled\"}, \"Name\": \"_Measures.Units Unfilled\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units short by patient category'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 440,
+          "y": 196,
+          "z": 0,
+          "width": 400,
+          "height": 300,
+          "config": "{\"name\": \"cgrp\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 196, \"z\": 0, \"width\": 400, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Blood Groups.blood_group\"}], \"Y\": [{\"queryRef\": \"_Measures.Fill Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Blood Groups\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"blood_group\"}, \"Name\": \"Blood Groups.blood_group\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Fill Rate %\"}, \"Name\": \"_Measures.Fill Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fill rate by blood group'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 850,
+          "y": 196,
+          "z": 0,
+          "width": 410,
+          "height": 300,
+          "config": "{\"name\": \"cmon\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 850, \"y\": 196, \"z\": 0, \"width\": 410, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Date.Month Name\"}], \"Y\": [{\"queryRef\": \"_Measures.Fill Rate %\"}], \"Series\": [{\"queryRef\": \"Components.component\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"Components\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Month Name\"}, \"Name\": \"Date.Month Name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Fill Rate %\"}, \"Name\": \"_Measures.Fill Rate %\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"component\"}, \"Name\": \"Components.component\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fill rate by calendar month'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 512,
+          "z": 0,
+          "width": 1240,
+          "height": 192,
+          "config": "{\"name\": \"chosp\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 512, \"z\": 0, \"width\": 1240, \"height\": 192}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Hospitals.hospital_name\"}, {\"queryRef\": \"Hospitals.beds\"}, {\"queryRef\": \"_Measures.Units Requested\"}, {\"queryRef\": \"_Measures.Fill Rate %\"}, {\"queryRef\": \"_Measures.Emergency Fill Rate %\"}, {\"queryRef\": \"_Measures.Median TAT Emergency (min)\"}, {\"queryRef\": \"_Measures.Units via Transfer\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Hospitals\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"hospital_name\"}, \"Name\": \"Hospitals.hospital_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"beds\"}, \"Name\": \"Hospitals.beds\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Units Requested\"}, \"Name\": \"_Measures.Units Requested\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Fill Rate %\"}, \"Name\": \"_Measures.Fill Rate %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Emergency Fill Rate %\"}, \"Name\": \"_Measures.Emergency Fill Rate %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Median TAT Emergency (min)\"}, \"Name\": \"_Measures.Median TAT Emergency (min)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Units via Transfer\"}, \"Name\": \"_Measures.Units via Transfer\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Hospitals'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection4",
+      "displayName": "4 Donors & camps",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 3,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 14,
+          "z": 0,
+          "width": 330,
+          "height": 62,
+          "config": "{\"name\": \"ddate\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 14, \"z\": 0, \"width\": 330, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Date.Date\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Date\"}, \"Name\": \"Date.Date\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Period'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 360,
+          "y": 14,
+          "z": 0,
+          "width": 300,
+          "height": 62,
+          "config": "{\"name\": \"dbank\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 360, \"y\": 14, \"z\": 0, \"width\": 300, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Centres.bank_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Centres\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"bank_name\"}, \"Name\": \"Centres.bank_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Blood centre'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 670,
+          "y": 14,
+          "z": 0,
+          "width": 290,
+          "height": 62,
+          "config": "{\"name\": \"dx0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 670, \"y\": 14, \"z\": 0, \"width\": 290, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Donations.source\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Donations\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"source\"}, \"Name\": \"Donations.source\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Walk-in / camp'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"dc0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Donor Visits\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Donor Visits\"}, \"Name\": \"_Measures.Donor Visits\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Donor visits'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 228,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"dc1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 228, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Donations Collected\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Donations Collected\"}, \"Name\": \"_Measures.Donations Collected\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Bags collected'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 437,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"dc2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 437, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Deferral %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Deferral %\"}, \"Name\": \"_Measures.Deferral %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Deferral rate'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 645,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"dc3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 645, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Female Donor %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Female Donor %\"}, \"Name\": \"_Measures.Female Donor %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Women donors'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 853,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"dc4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 853, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.TTI Reactive %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"TTI Reactive %\"}, \"Name\": \"_Measures.TTI Reactive %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Infection-marker reactive'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1062,
+          "y": 88,
+          "z": 0,
+          "width": 198,
+          "height": 96,
+          "config": "{\"name\": \"dc5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1062, \"y\": 88, \"z\": 0, \"width\": 198, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Donor Return 12M %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Donor Return 12M %\"}, \"Name\": \"_Measures.Donor Return 12M %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'First-timers back in 12 months'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 196,
+          "z": 0,
+          "width": 760,
+          "height": 300,
+          "config": "{\"name\": \"dmon\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 196, \"z\": 0, \"width\": 760, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Date.Month Start\"}], \"Y\": [{\"queryRef\": \"_Measures.Donations Collected\"}], \"Series\": [{\"queryRef\": \"Donations.source\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"Donations\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Month Start\"}, \"Name\": \"Date.Month Start\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Donations Collected\"}, \"Name\": \"_Measures.Donations Collected\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"source\"}, \"Name\": \"Donations.source\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Bags collected by month (camps dry up in summer)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 796,
+          "y": 196,
+          "z": 0,
+          "width": 464,
+          "height": 300,
+          "config": "{\"name\": \"dcamp\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 796, \"y\": 196, \"z\": 0, \"width\": 464, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Camps.organiser_type\"}], \"Y\": [{\"queryRef\": \"_Measures.Avg Units per Camp\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Camps\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"organiser_type\"}, \"Name\": \"Camps.organiser_type\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Avg Units per Camp\"}, \"Name\": \"_Measures.Avg Units per Camp\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average bags per camp'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 512,
+          "z": 0,
+          "width": 300,
+          "height": 192,
+          "config": "{\"name\": \"dtype\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 512, \"z\": 0, \"width\": 300, \"height\": 192}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Donations.donor_type\"}], \"Y\": [{\"queryRef\": \"_Measures.Donations Collected\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Donations\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"donor_type\"}, \"Name\": \"Donations.donor_type\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Donations Collected\"}, \"Name\": \"_Measures.Donations Collected\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Voluntary vs replacement'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 330,
+          "y": 512,
+          "z": 0,
+          "width": 450,
+          "height": 192,
+          "config": "{\"name\": \"ddef\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 330, \"y\": 512, \"z\": 0, \"width\": 450, \"height\": 192}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Donations.deferral_reason\"}], \"Y\": [{\"queryRef\": \"_Measures.Deferred Visits\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Donations\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"deferral_reason\"}, \"Name\": \"Donations.deferral_reason\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Deferred Visits\"}, \"Name\": \"_Measures.Deferred Visits\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Why donors were deferred'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 796,
+          "y": 512,
+          "z": 0,
+          "width": 464,
+          "height": 192,
+          "config": "{\"name\": \"dseg\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 796, \"y\": 512, \"z\": 0, \"width\": 464, \"height\": 192}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Donors.segment\"}], \"Y\": [{\"queryRef\": \"_Measures.Unique Donors\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Donors\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"segment\"}, \"Name\": \"Donors.segment\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Unique Donors\"}, \"Name\": \"_Measures.Unique Donors\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Donor segments'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection5",
+      "displayName": "5 Forecast & action plan",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 4,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 14,
+          "z": 0,
+          "width": 300,
+          "height": 62,
+          "config": "{\"name\": \"ebank\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 14, \"z\": 0, \"width\": 300, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Centres.bank_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Centres\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"bank_name\"}, \"Name\": \"Centres.bank_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Blood centre'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 330,
+          "y": 14,
+          "z": 0,
+          "width": 290,
+          "height": 62,
+          "config": "{\"name\": \"ecomp\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 330, \"y\": 14, \"z\": 0, \"width\": 290, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Components.component_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Components\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"component_name\"}, \"Name\": \"Components.component_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Component'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"ec0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Forecast Units\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Forecast Units\"}, \"Name\": \"_Measures.Forecast Units\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Forecast: next 8 weeks'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 270,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"ec1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Back-test WAPE %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Back-test WAPE %\"}, \"Name\": \"_Measures.Back-test WAPE %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Back-test error (WAPE)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"ec2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Recommended Transfer Units\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Recommended Transfer Units\"}, \"Name\": \"_Measures.Recommended Transfer Units\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units to move tonight'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 770,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"ec3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Recall List Donors\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Recall List Donors\"}, \"Name\": \"_Measures.Recall List Donors\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Donors to call'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1020,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"ec4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg Return Probability %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Avg Return Probability %\"}, \"Name\": \"_Measures.Avg Return Probability %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg return probability'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 196,
+          "z": 0,
+          "width": 1240,
+          "height": 260,
+          "config": "{\"name\": \"eline\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 196, \"z\": 0, \"width\": 1240, \"height\": 260}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Forecast.week_start\"}], \"Y\": [{\"queryRef\": \"_Measures.Actual Weekly Units\"}, {\"queryRef\": \"_Measures.Back-test Forecast\"}, {\"queryRef\": \"_Measures.Forecast Units\"}, {\"queryRef\": \"_Measures.Forecast Low\"}, {\"queryRef\": \"_Measures.Forecast High\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Forecast\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week_start\"}, \"Name\": \"Forecast.week_start\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Actual Weekly Units\"}, \"Name\": \"_Measures.Actual Weekly Units\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Back-test Forecast\"}, \"Name\": \"_Measures.Back-test Forecast\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Forecast Units\"}, \"Name\": \"_Measures.Forecast Units\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Forecast Low\"}, \"Name\": \"_Measures.Forecast Low\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Forecast High\"}, \"Name\": \"_Measures.Forecast High\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Weekly demand: actual, back-test and 8-week forecast'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 472,
+          "z": 0,
+          "width": 620,
+          "height": 232,
+          "config": "{\"name\": \"etr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 472, \"z\": 0, \"width\": 620, \"height\": 232}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Recommended Transfers.from_bank_id\"}, {\"queryRef\": \"Recommended Transfers.to_bank_id\"}, {\"queryRef\": \"Recommended Transfers.component\"}, {\"queryRef\": \"Recommended Transfers.blood_group\"}, {\"queryRef\": \"Recommended Transfers.units\"}, {\"queryRef\": \"Recommended Transfers.earliest_expiry\"}, {\"queryRef\": \"Recommended Transfers.road_km\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Recommended Transfers\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"from_bank_id\"}, \"Name\": \"Recommended Transfers.from_bank_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"to_bank_id\"}, \"Name\": \"Recommended Transfers.to_bank_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"component\"}, \"Name\": \"Recommended Transfers.component\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"blood_group\"}, \"Name\": \"Recommended Transfers.blood_group\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"units\"}, \"Name\": \"Recommended Transfers.units\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"earliest_expiry\"}, \"Name\": \"Recommended Transfers.earliest_expiry\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"road_km\"}, \"Name\": \"Recommended Transfers.road_km\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tonight''s transfer plan'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 656,
+          "y": 472,
+          "z": 0,
+          "width": 604,
+          "height": 232,
+          "config": "{\"name\": \"erec\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 656, \"y\": 472, \"z\": 0, \"width\": 604, \"height\": 232}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Donor Recall List.rank\"}, {\"queryRef\": \"Donor Recall List.donor_id\"}, {\"queryRef\": \"Donor Recall List.home_bank_id\"}, {\"queryRef\": \"Donor Recall List.blood_group\"}, {\"queryRef\": \"Donor Recall List.days_since_last\"}, {\"queryRef\": \"Donor Recall List.p_return\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Donor Recall List\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"rank\"}, \"Name\": \"Donor Recall List.rank\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"donor_id\"}, \"Name\": \"Donor Recall List.donor_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"home_bank_id\"}, \"Name\": \"Donor Recall List.home_bank_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"blood_group\"}, \"Name\": \"Donor Recall List.blood_group\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"days_since_last\"}, \"Name\": \"Donor Recall List.days_since_last\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"p_return\"}, \"Name\": \"Donor Recall List.p_return\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Donor recall list (call first)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection6",
+      "displayName": "6 Network policy (what-if)",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 5,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 14,
+          "z": 0,
+          "width": 300,
+          "height": 62,
+          "config": "{\"name\": \"fcomp\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 14, \"z\": 0, \"width\": 300, \"height\": 62}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Components.component_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Components\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"component_name\"}, \"Name\": \"Components.component_name\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Component'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"fc0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Scenario Fill As-is %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Scenario Fill As-is %\"}, \"Name\": \"_Measures.Scenario Fill As-is %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fill rate today'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 270,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"fc1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Scenario Fill Smart %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Scenario Fill Smart %\"}, \"Name\": \"_Measures.Scenario Fill Smart %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fill rate, network policy'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 520,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"fc2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Scenario Unfilled Cut %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Scenario Unfilled Cut %\"}, \"Name\": \"_Measures.Scenario Unfilled Cut %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fewer units short'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 770,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"fc3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 770, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Scenario Expired Cut %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Scenario Expired Cut %\"}, \"Name\": \"_Measures.Scenario Expired Cut %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fewer units expired'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1020,
+          "y": 88,
+          "z": 0,
+          "width": 240,
+          "height": 96,
+          "config": "{\"name\": \"fc4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 88, \"z\": 0, \"width\": 240, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Scenario Transfers Smart\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Scenario Transfers Smart\"}, \"Name\": \"_Measures.Scenario Transfers Smart\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units moved (network)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 196,
+          "z": 0,
+          "width": 620,
+          "height": 300,
+          "config": "{\"name\": \"fun\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 196, \"z\": 0, \"width\": 620, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Date.Month Start\"}], \"Y\": [{\"queryRef\": \"_Measures.Scenario Unfilled As-is\"}, {\"queryRef\": \"_Measures.Scenario Unfilled Smart\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Month Start\"}, \"Name\": \"Date.Month Start\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Scenario Unfilled As-is\"}, \"Name\": \"_Measures.Scenario Unfilled As-is\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Scenario Unfilled Smart\"}, \"Name\": \"_Measures.Scenario Unfilled Smart\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units short: today vs network policy'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 656,
+          "y": 196,
+          "z": 0,
+          "width": 604,
+          "height": 300,
+          "config": "{\"name\": \"fex\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 656, \"y\": 196, \"z\": 0, \"width\": 604, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Date.Month Start\"}], \"Y\": [{\"queryRef\": \"_Measures.Scenario Expired As-is\"}, {\"queryRef\": \"_Measures.Scenario Expired Smart\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Month Start\"}, \"Name\": \"Date.Month Start\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Scenario Expired As-is\"}, \"Name\": \"_Measures.Scenario Expired As-is\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Scenario Expired Smart\"}, \"Name\": \"_Measures.Scenario Expired Smart\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Units expired: today vs network policy'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 512,
+          "z": 0,
+          "width": 1240,
+          "height": 192,
+          "config": "{\"name\": \"ftr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 512, \"z\": 0, \"width\": 1240, \"height\": 192}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Transfers.from_bank_id\"}, {\"queryRef\": \"Transfers.to_bank_id\"}, {\"queryRef\": \"Transfers.reason\"}, {\"queryRef\": \"_Measures.Transfers\"}, {\"queryRef\": \"_Measures.Units Transferred\"}, {\"queryRef\": \"_Measures.Avg Transfer Distance km\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Transfers\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"from_bank_id\"}, \"Name\": \"Transfers.from_bank_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"to_bank_id\"}, \"Name\": \"Transfers.to_bank_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"reason\"}, \"Name\": \"Transfers.reason\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Transfers\"}, \"Name\": \"_Measures.Transfers\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Units Transferred\"}, \"Name\": \"_Measures.Units Transferred\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Avg Transfer Distance km\"}, \"Name\": \"_Measures.Avg Transfer Distance km\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Transfers that happen today (as-is)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ]
+}

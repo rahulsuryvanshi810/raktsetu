@@ -1,0 +1,72 @@
+table 'Blood Groups'
+	lineageTag: 25c73c44-3e75-43b4-a64f-a6637e8f8095
+
+	column 'blood_group'
+		dataType: string
+		isKey
+		lineageTag: e4855aa1-016b-4287-b008-05cca7f36ae9
+		summarizeBy: none
+		sourceColumn: blood_group
+		sortByColumn: 'sort_order'
+
+	column 'abo'
+		dataType: string
+		lineageTag: e2add909-c521-4f2d-9c45-d539c03f3538
+		summarizeBy: none
+		sourceColumn: abo
+
+	column 'rh'
+		dataType: string
+		lineageTag: 3805f907-6cd6-4193-8746-8f591b494e15
+		summarizeBy: none
+		sourceColumn: rh
+
+	column 'population_share'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b227462c-f53d-4330-8dda-24ba2d06e8cf
+		summarizeBy: none
+		sourceColumn: population_share
+
+	column 'sort_order'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 8eb22579-0cdb-4ca4-b6ec-bdd68498e113
+		summarizeBy: sum
+		sourceColumn: sort_order
+
+	column 'can_donate_red_cells_to'
+		dataType: string
+		lineageTag: 1f115b76-d92c-4227-aadf-50853fcb7546
+		summarizeBy: none
+		sourceColumn: can_donate_red_cells_to
+
+	column 'can_receive_red_cells_from'
+		dataType: string
+		lineageTag: 76f2dbfe-cd29-436f-a222-82e174daaebf
+		summarizeBy: none
+		sourceColumn: can_receive_red_cells_from
+
+	partition 'Blood Groups' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "dim_blood_group.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"blood_group", "abo", "rh", "population_share", "sort_order", "can_donate_red_cells_to", "can_receive_red_cells_from"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"population_share", "sort_order"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"blood_group", type text},
+				        {"abo", type text},
+				        {"rh", type text},
+				        {"population_share", type number},
+				        {"sort_order", Int64.Type},
+				        {"can_donate_red_cells_to", type text},
+				        {"can_receive_red_cells_from", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

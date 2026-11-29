@@ -1,0 +1,115 @@
+table 'Donations'
+	lineageTag: edcd465e-3638-4821-b6e0-7cc06c52c49f
+
+	column 'donation_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: b09b2a5c-badc-432a-8159-0f538a0f4efb
+		summarizeBy: none
+		sourceColumn: donation_id
+
+	column 'donor_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 66245bfa-4fcc-439a-b683-d2e6337ea2df
+		summarizeBy: none
+		sourceColumn: donor_id
+
+	column 'bank_id'
+		dataType: string
+		lineageTag: 5f987c71-a65e-488e-abf3-ad39fec21bbe
+		summarizeBy: none
+		sourceColumn: bank_id
+
+	column 'donation_date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 7394988f-847f-49b4-a64d-1bcb702753a1
+		summarizeBy: none
+		sourceColumn: donation_date
+
+	column 'source'
+		dataType: string
+		lineageTag: 1064005c-3985-43cf-bf76-be1d1efa2197
+		summarizeBy: none
+		sourceColumn: source
+
+	column 'camp_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8dcdcd03-969b-4662-8562-8059568cc69b
+		summarizeBy: none
+		sourceColumn: camp_id
+
+	column 'donor_type'
+		dataType: string
+		lineageTag: 01d74256-3860-4ab6-96a4-02f23ae8cc93
+		summarizeBy: none
+		sourceColumn: donor_type
+
+	column 'status'
+		dataType: string
+		lineageTag: 0f1259e0-a18f-46b6-b535-106e122c9a56
+		summarizeBy: none
+		sourceColumn: status
+
+	column 'deferral_reason'
+		dataType: string
+		lineageTag: 080aadfb-e7c9-4b26-9141-25c63a9bedd4
+		summarizeBy: none
+		sourceColumn: deferral_reason
+
+	column 'hb_g_dl'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 839fbc50-1223-4513-9496-f63cdc1110c1
+		summarizeBy: none
+		sourceColumn: hb_g_dl
+
+	column 'bag_type'
+		dataType: string
+		lineageTag: 7c441fe7-ab42-40a7-874a-493b3ceddf2d
+		summarizeBy: none
+		sourceColumn: bag_type
+
+	column 'volume_ml'
+		dataType: int64
+		formatString: 0
+		lineageTag: b92da22b-21df-406f-8a0b-3c3336d8393a
+		summarizeBy: none
+		sourceColumn: volume_ml
+
+	column 'tti_result'
+		dataType: string
+		lineageTag: 93829b43-922f-415a-a1e3-db63ef7ddc76
+		summarizeBy: none
+		sourceColumn: tti_result
+
+	partition 'Donations' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "fact_donation.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"donation_id", "donor_id", "bank_id", "donation_date", "source", "camp_id", "donor_type", "status", "deferral_reason", "hb_g_dl", "bag_type", "volume_ml", "tti_result"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"donation_id", "donor_id", "donation_date", "camp_id", "hb_g_dl", "volume_ml"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"donation_id", Int64.Type},
+				        {"donor_id", Int64.Type},
+				        {"bank_id", type text},
+				        {"donation_date", type date},
+				        {"source", type text},
+				        {"camp_id", Int64.Type},
+				        {"donor_type", type text},
+				        {"status", type text},
+				        {"deferral_reason", type text},
+				        {"hb_g_dl", type number},
+				        {"bag_type", type text},
+				        {"volume_ml", Int64.Type},
+				        {"tti_result", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,152 @@
+// =====================================================================
+// RaktSetu - DAX measures (all live in the _Measures table)
+// scripts/build_bi_files.py reads this file and writes the measures into the PBIP model.
+// Each "// Folder:" line starts a display folder.
+// =====================================================================
+
+// Folder: 1 Demand & fill
+Units Requested = SUM ( Requests[units_requested] )
+Units Issued = SUM ( Requests[units_issued] )
+Units Unfilled = SUM ( Requests[units_unfilled] )
+Fill Rate % = DIVIDE ( [Units Issued], [Units Requested] )
+Emergency Fill Rate % = CALCULATE ( [Fill Rate %], Requests[urgency] = "Emergency" )
+Routine Fill Rate % = CALCULATE ( [Fill Rate %], Requests[urgency] = "Routine" )
+Request Lines = COUNTROWS ( Requests )
+Fully Filled Lines % = DIVIDE ( CALCULATE ( [Request Lines], Requests[fill_status] = "Full" ), [Request Lines] )
+Unfilled Lines = CALCULATE ( [Request Lines], Requests[fill_status] = "Unfilled" )
+Units Substituted = SUM ( Requests[units_substituted] )
+Substitution % = DIVIDE ( [Units Substituted], [Units Issued] )
+Units via Transfer = SUM ( Requests[units_via_transfer] )
+Median TAT Emergency (min) = CALCULATE ( MEDIAN ( Requests[tat_minutes] ), Requests[urgency] = "Emergency" )
+Median TAT Routine (min) = CALCULATE ( MEDIAN ( Requests[tat_minutes] ), Requests[urgency] = "Routine" )
+Units Requested LY = CALCULATE ( [Units Requested], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+Demand Growth % = DIVIDE ( [Units Requested] - [Units Requested LY], [Units Requested LY] )
+Fill Rate % LY = CALCULATE ( [Fill Rate %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+Fill Rate vs LY % = IF ( NOT ISBLANK ( [Fill Rate % LY] ), [Fill Rate %] - [Fill Rate % LY] )
+Units Requested Rolling 12M = CALCULATE ( [Units Requested], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
+Dengue Platelet Units = CALCULATE ( [Units Requested], Requests[patient_category] = "Dengue", Requests[component] = "PLT" )
+Rh Negative Fill Rate % = CALCULATE ( [Fill Rate %], 'Blood Groups'[rh] = "Negative" )
+Rh Positive Fill Rate % = CALCULATE ( [Fill Rate %], 'Blood Groups'[rh] = "Positive" )
+Thalassaemia Visits = CALCULATE ( DISTINCTCOUNT ( Requests[request_id] ), Requests[patient_category] = "Thalassaemia" )
+Thalassaemia Short Visits % =
+VAR visits = CALCULATETABLE ( Requests, Requests[patient_category] = "Thalassaemia" )
+RETURN DIVIDE ( COUNTROWS ( FILTER ( visits, Requests[units_issued] < Requests[units_requested] ) ), COUNTROWS ( visits ) )
+Referred Lines % = DIVIDE ( CALCULATE ( [Request Lines], Requests[referred] = 1 ), [Request Lines] )
+
+// Folder: 2 Supply & donors
+Units Produced = CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[source] = "Collected" )
+Donor Visits = COUNTROWS ( Donations )
+Donations Collected = CALCULATE ( COUNTROWS ( Donations ), Donations[status] = "Collected" )
+Deferred Visits = CALCULATE ( COUNTROWS ( Donations ), Donations[status] = "Deferred" )
+Deferral % = DIVIDE ( [Deferred Visits], [Donor Visits] )
+Components per Bag = DIVIDE ( [Units Produced], [Donations Collected] )
+Unique Donors = DISTINCTCOUNT ( Donations[donor_id] )
+Female Donor % = DIVIDE ( CALCULATE ( [Unique Donors], Donors[gender] = "Female" ), [Unique Donors] )
+Female Deferral % = CALCULATE ( [Deferral %], Donors[gender] = "Female" )
+Camp Donations = CALCULATE ( [Donations Collected], Donations[source] = "Camp" )
+Camp Share % = DIVIDE ( [Camp Donations], [Donations Collected] )
+Camps Held = CALCULATE ( DISTINCTCOUNT ( Donations[camp_id] ), NOT ISBLANK ( Donations[camp_id] ) )
+Avg Units per Camp = DIVIDE ( [Camp Donations], [Camps Held] )
+Replacement Donor % = DIVIDE ( CALCULATE ( [Donations Collected], Donations[donor_type] = "Replacement" ), [Donations Collected] )
+TTI Reactive Bags = CALCULATE ( [Donations Collected], NOT Donations[tti_result] IN { "Non-reactive", "Not tested" } )
+TTI Reactive % = DIVIDE ( [TTI Reactive Bags], [Donations Collected] )
+Repeat Donor % = DIVIDE ( CALCULATE ( COUNTROWS ( Donors ), Donors[donations] >= 2 ), CALCULATE ( COUNTROWS ( Donors ), Donors[donations] >= 1 ) )
+Donor Return 12M % = AVERAGE ( Donors[returned_within_12m] )
+Eligible Lapsed Donors = CALCULATE ( COUNTROWS ( Donors ), Donors[eligible_now] = 1, Donors[days_since_last] > 180, Donors[donations] > 0 )
+Donations Collected LY = CALCULATE ( [Donations Collected], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+Collections Growth % = DIVIDE ( [Donations Collected] - [Donations Collected LY], [Donations Collected LY] )
+Supply Demand Ratio = DIVIDE ( [Units Produced], [Units Requested] )
+
+// Folder: 3 Stock & wastage
+Units Expired =
+CALCULATE (
+    COUNTROWS ( 'Blood Units' ),
+    'Blood Units'[status] = "Expired",
+    'Blood Units'[source] = "Collected",
+    USERELATIONSHIP ( 'Blood Units'[status_date], 'Date'[Date] )
+)
+Units Discarded TTI = CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[status] = "Discarded - TTI reactive", USERELATIONSHIP ( 'Blood Units'[status_date], 'Date'[Date] ) )
+Units Discarded Quality = CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[status] = "Discarded - quality", USERELATIONSHIP ( 'Blood Units'[status_date], 'Date'[Date] ) )
+Expiry Rate % = DIVIDE ( CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[status] = "Expired", 'Blood Units'[source] = "Collected" ), [Units Produced] )
+Wastage % = DIVIDE ( CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[source] = "Collected", 'Blood Units'[status] IN { "Expired", "Discarded - TTI reactive", "Discarded - quality" } ), [Units Produced] )
+Wasted Value (₹) =
+CALCULATE (
+    SUMX ( 'Blood Units', RELATED ( Components[processing_cost_inr] ) ),
+    'Blood Units'[status] = "Expired",
+    'Blood Units'[source] = "Collected",
+    USERELATIONSHIP ( 'Blood Units'[status_date], 'Date'[Date] )
+)
+Median Age at Issue (days) = CALCULATE ( MEDIAN ( 'Blood Units'[age_at_outcome_days] ), 'Blood Units'[status] = "Issued" )
+O Neg Given to Other Groups % =
+VAR oneg = CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[status] = "Issued", 'Blood Units'[blood_group] = "O-" )
+VAR other = CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[status] = "Issued", 'Blood Units'[blood_group] = "O-", 'Blood Units'[issued_to_group] <> "O-" )
+RETURN DIVIDE ( other, oneg )
+Stock Date = MAX ( 'Daily Stock'[stock_date] )
+Stock on Shelf =
+VAR d = [Stock Date]
+RETURN CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ), 'Daily Stock'[stock_date] = d )
+Expiring in 48h =
+VAR d = [Stock Date]
+RETURN CALCULATE ( SUM ( 'Daily Stock'[expiring_48h] ), 'Daily Stock'[stock_date] = d )
+Daily Demand Rate =
+VAR d = [Stock Date]
+RETURN CALCULATE ( SUM ( 'Daily Stock'[avg_daily_demand] ), 'Daily Stock'[stock_date] = d )
+Days of Cover = DIVIDE ( [Stock on Shelf], [Daily Demand Rate] )
+Avg Units on Shelf = AVERAGEX ( VALUES ( 'Date'[Date] ), CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ) ) )
+Stock-out Shelf Days = COUNTROWS ( FILTER ( 'Daily Stock', 'Daily Stock'[units_on_shelf] = 0 ) )
+Safety Stock Days Value = SELECTEDVALUE ( 'Safety Stock Days'[Safety Stock Days], 3 )
+Shelves Below Safety Stock =
+VAR d = [Stock Date]
+VAR target = [Safety Stock Days Value]
+RETURN
+    COUNTROWS (
+        FILTER (
+            CALCULATETABLE ( 'Daily Stock', 'Daily Stock'[stock_date] = d, 'Daily Stock'[component] <> "FFP" ),
+            'Daily Stock'[units_on_shelf] < target * 'Daily Stock'[avg_daily_demand]
+        )
+    )
+Units Needed for Safety Stock =
+VAR d = [Stock Date]
+VAR target = [Safety Stock Days Value]
+RETURN
+    SUMX (
+        CALCULATETABLE ( 'Daily Stock', 'Daily Stock'[stock_date] = d, 'Daily Stock'[component] <> "FFP" ),
+        MAX ( 0, ROUNDUP ( target * 'Daily Stock'[avg_daily_demand] - 'Daily Stock'[units_on_shelf], 0 ) )
+    )
+
+// Folder: 4 Transfers & policy
+Transfers = COUNTROWS ( Transfers )
+Units Transferred = SUM ( Transfers[units] )
+Avg Transfer Distance km = AVERAGE ( Transfers[road_km] )
+Scenario Requested = CALCULATE ( SUM ( 'Policy Scenario'[units_requested] ), 'Policy Scenario'[policy] = "As-is" )
+Scenario Unfilled As-is = CALCULATE ( SUM ( 'Policy Scenario'[unfilled] ), 'Policy Scenario'[policy] = "As-is" )
+Scenario Unfilled Smart = CALCULATE ( SUM ( 'Policy Scenario'[unfilled] ), 'Policy Scenario'[policy] = "Smart network" )
+Scenario Unfilled Cut % = DIVIDE ( [Scenario Unfilled As-is] - [Scenario Unfilled Smart], [Scenario Unfilled As-is] )
+Scenario Expired As-is = CALCULATE ( SUM ( 'Policy Scenario'[expired] ), 'Policy Scenario'[policy] = "As-is" )
+Scenario Expired Smart = CALCULATE ( SUM ( 'Policy Scenario'[expired] ), 'Policy Scenario'[policy] = "Smart network" )
+Scenario Expired Cut % = DIVIDE ( [Scenario Expired As-is] - [Scenario Expired Smart], [Scenario Expired As-is] )
+Scenario Fill As-is % = DIVIDE ( CALCULATE ( SUM ( 'Policy Scenario'[issued] ), 'Policy Scenario'[policy] = "As-is" ), [Scenario Requested] )
+Scenario Fill Smart % = DIVIDE ( CALCULATE ( SUM ( 'Policy Scenario'[issued] ), 'Policy Scenario'[policy] = "Smart network" ), [Scenario Requested] )
+Scenario Transfers Smart = CALCULATE ( SUM ( 'Policy Scenario'[units_transferred] ), 'Policy Scenario'[policy] = "Smart network" )
+Recommended Transfer Units = SUM ( 'Recommended Transfers'[units] )
+Recommended Transfers Count = COUNTROWS ( 'Recommended Transfers' )
+
+// Folder: 5 Forecast & recall
+Actual Weekly Units = CALCULATE ( SUM ( Forecast[units] ), Forecast[kind] = "Actual" )
+Back-test Forecast = CALCULATE ( SUM ( Forecast[forecast] ), Forecast[kind] = "Back-test" )
+Forecast Units = CALCULATE ( SUM ( Forecast[forecast] ), Forecast[kind] = "Forecast" )
+Forecast Low = CALCULATE ( SUM ( Forecast[lo] ), Forecast[kind] IN { "Forecast", "Back-test" } )
+Forecast High = CALCULATE ( SUM ( Forecast[hi] ), Forecast[kind] IN { "Forecast", "Back-test" } )
+Back-test WAPE % =
+VAR bt = FILTER ( Forecast, Forecast[kind] = "Back-test" )
+RETURN DIVIDE ( SUMX ( bt, ABS ( Forecast[units] - Forecast[forecast] ) ), SUMX ( bt, Forecast[units] ) )
+Recall List Donors = COUNTROWS ( 'Donor Recall List' )
+Avg Return Probability % = AVERAGE ( 'Donor Recall List'[p_return] )
+
+// Folder: 6 Labels
+Selected Centre = SELECTEDVALUE ( Centres[bank_name], "All blood centres" )
+Fill Rate Colour = SWITCH ( TRUE (), [Fill Rate %] >= 0.95, "#2E7D32", [Fill Rate %] >= 0.85, "#F2A900", "#C62828" )
+Cover Colour = SWITCH ( TRUE (), [Days of Cover] < 2, "#C62828", [Days of Cover] < 5, "#F2A900", [Days of Cover] > 20, "#5B6BBF", "#2E7D32" )
+Headline =
+[Selected Centre] & ": " & FORMAT ( [Fill Rate %], "0.0%" ) & " of requested units issued, "
+    & FORMAT ( [Units Unfilled], "#,0" ) & " short, " & FORMAT ( [Units Expired], "#,0" ) & " expired"

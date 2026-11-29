@@ -1,0 +1,169 @@
+table 'Requests'
+	lineageTag: c0398710-8976-4334-a281-7efdae849217
+
+	column 'line_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5715bd6f-a416-4293-84c2-e2e3444ea7c8
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column 'request_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 287d06ca-6f4c-469a-8b22-d3081c8eaee9
+		summarizeBy: none
+		sourceColumn: request_id
+
+	column 'request_date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: b8db0672-f42d-47cc-80d4-af5974273ca3
+		summarizeBy: none
+		sourceColumn: request_date
+
+	column 'hospital_id'
+		dataType: string
+		lineageTag: f8cda88b-436d-46e2-b83c-fe0be037e5ed
+		summarizeBy: none
+		sourceColumn: hospital_id
+
+	column 'bank_id'
+		dataType: string
+		lineageTag: 81f76d1c-2dbc-4134-830f-f46e8026695f
+		summarizeBy: none
+		sourceColumn: bank_id
+
+	column 'patient_category'
+		dataType: string
+		lineageTag: a013ac6e-deda-4e16-9b3d-bd5ce9a1fa6f
+		summarizeBy: none
+		sourceColumn: patient_category
+
+	column 'urgency'
+		dataType: string
+		lineageTag: 81f631d4-a392-41a7-9777-a4774c66e0a8
+		summarizeBy: none
+		sourceColumn: urgency
+
+	column 'component'
+		dataType: string
+		lineageTag: 5fb8d16c-2720-497d-b2eb-d6899be578c7
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'patient_group'
+		dataType: string
+		lineageTag: f4188f3f-8a14-4e62-a95b-4715c333e861
+		summarizeBy: none
+		sourceColumn: patient_group
+
+	column 'units_requested'
+		dataType: int64
+		formatString: 0
+		lineageTag: eb2263dd-87c5-421e-ac24-a3c5c754108f
+		summarizeBy: sum
+		sourceColumn: units_requested
+
+	column 'referred'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d154385-52fb-443b-9954-6eb400257ad1
+		summarizeBy: none
+		sourceColumn: referred
+
+	column 'patient_id'
+		dataType: string
+		lineageTag: 5cec4eb5-edd9-4831-9ca3-5cfb04fc6d82
+		summarizeBy: none
+		sourceColumn: patient_id
+
+	column 'units_issued'
+		dataType: int64
+		formatString: 0
+		lineageTag: ce88cb2d-d4e8-4839-bc3e-058be0f3eab0
+		summarizeBy: sum
+		sourceColumn: units_issued
+
+	column 'units_exact'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3da9c2a9-0ed4-4f1a-bd4c-bf374eb93eff
+		summarizeBy: sum
+		sourceColumn: units_exact
+
+	column 'units_substituted'
+		dataType: int64
+		formatString: 0
+		lineageTag: 14296c07-f26b-4776-913e-4de2e0c53cb8
+		summarizeBy: sum
+		sourceColumn: units_substituted
+
+	column 'units_via_transfer'
+		dataType: int64
+		formatString: 0
+		lineageTag: d0e6e660-7c69-4ee1-bb5e-4bcf15ed6269
+		summarizeBy: sum
+		sourceColumn: units_via_transfer
+
+	column 'units_unfilled'
+		dataType: int64
+		formatString: 0
+		lineageTag: 885f6e66-c2b6-42c5-ba5d-310011b7e948
+		summarizeBy: sum
+		sourceColumn: units_unfilled
+
+	column 'transfer_from_bank_id'
+		dataType: string
+		lineageTag: a8e56e0c-20de-435d-a031-d750c40db9b4
+		summarizeBy: none
+		sourceColumn: transfer_from_bank_id
+
+	column 'tat_minutes'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a45c2ab-8cbf-4db0-b264-accc79ac1b1e
+		summarizeBy: none
+		sourceColumn: tat_minutes
+
+	column 'fill_status'
+		dataType: string
+		lineageTag: 9b49bd26-df57-459a-8715-a10343dac043
+		summarizeBy: none
+		sourceColumn: fill_status
+
+	partition 'Requests' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "fact_request.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"line_id", "request_id", "request_date", "hospital_id", "bank_id", "patient_category", "urgency", "component", "patient_group", "units_requested", "referred", "patient_id", "units_issued", "units_exact", "units_substituted", "units_via_transfer", "units_unfilled", "transfer_from_bank_id", "tat_minutes", "fill_status"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"line_id", "request_id", "request_date", "units_requested", "referred", "units_issued", "units_exact", "units_substituted", "units_via_transfer", "units_unfilled", "tat_minutes"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"line_id", Int64.Type},
+				        {"request_id", Int64.Type},
+				        {"request_date", type date},
+				        {"hospital_id", type text},
+				        {"bank_id", type text},
+				        {"patient_category", type text},
+				        {"urgency", type text},
+				        {"component", type text},
+				        {"patient_group", type text},
+				        {"units_requested", Int64.Type},
+				        {"referred", Int64.Type},
+				        {"patient_id", type text},
+				        {"units_issued", Int64.Type},
+				        {"units_exact", Int64.Type},
+				        {"units_substituted", Int64.Type},
+				        {"units_via_transfer", Int64.Type},
+				        {"units_unfilled", Int64.Type},
+				        {"transfer_from_bank_id", type text},
+				        {"tat_minutes", Int64.Type},
+				        {"fill_status", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,5 @@
+component,component_name,shelf_life_days,storage,processing_cost_inr,sort_order
+PRBC,Packed Red Blood Cells,42,2-6 °C,1550,1
+FFP,Fresh Frozen Plasma,365,-30 °C or colder,400,2
+PLT,Platelet Concentrate (RDP),5,"20-24 °C, agitated",400,3
+WB,Whole Blood,35,2-6 °C,1550,4

@@ -1,0 +1,136 @@
+relationship 23b8c1e9-3924-46de-beb1-3b9046685257
+	fromColumn: 'Blood Units'.'collected_date'
+	toColumn: 'Date'.'Date'
+
+relationship bd9c66b3-ad3c-4d6d-9a3d-1fa7bc8960a9
+	isActive: false
+	fromColumn: 'Blood Units'.'status_date'
+	toColumn: 'Date'.'Date'
+
+relationship 972a8469-1641-4f82-8b9d-2434e465e150
+	fromColumn: 'Blood Units'.'bank_id'
+	toColumn: 'Centres'.'bank_id'
+
+relationship 17fc695a-07a0-4a6e-8822-e8f36c031199
+	fromColumn: 'Blood Units'.'component'
+	toColumn: 'Components'.'component'
+
+relationship 9a1de644-815e-46d1-bb8f-aa1837f8a88b
+	fromColumn: 'Blood Units'.'blood_group'
+	toColumn: 'Blood Groups'.'blood_group'
+
+relationship b74d0fb1-32e7-4629-8fad-c1a606cb0fb3
+	fromColumn: 'Requests'.'request_date'
+	toColumn: 'Date'.'Date'
+
+relationship 6b65a6a4-8b81-48f6-b38a-088ca65ed389
+	fromColumn: 'Requests'.'bank_id'
+	toColumn: 'Centres'.'bank_id'
+
+relationship 47378190-96da-4dac-b2ff-5d2a386ecbe0
+	fromColumn: 'Requests'.'hospital_id'
+	toColumn: 'Hospitals'.'hospital_id'
+
+relationship c241330b-01a9-471f-9e8a-774bcf36d58b
+	fromColumn: 'Requests'.'component'
+	toColumn: 'Components'.'component'
+
+relationship 6c307511-b2b9-437a-a8df-6ec4ce4a2bbd
+	fromColumn: 'Requests'.'patient_group'
+	toColumn: 'Blood Groups'.'blood_group'
+
+relationship 371ecd7b-27cd-4130-8722-9389571aa876
+	fromColumn: 'Requests'.'patient_id'
+	toColumn: 'Thalassaemia Patients'.'patient_id'
+
+relationship 1a2a73ed-562b-4f79-8374-59eef50bea63
+	fromColumn: 'Donations'.'donation_date'
+	toColumn: 'Date'.'Date'
+
+relationship 5be6128e-18c2-4797-a142-ea7d17be3111
+	fromColumn: 'Donations'.'bank_id'
+	toColumn: 'Centres'.'bank_id'
+
+relationship 43b7a3a6-9a8d-4a03-980d-7b71d8f56413
+	fromColumn: 'Donations'.'donor_id'
+	toColumn: 'Donors'.'donor_id'
+
+relationship 759cde66-bacf-43d0-8b1f-9163ce9ff57f
+	fromColumn: 'Donations'.'camp_id'
+	toColumn: 'Camps'.'camp_id'
+
+relationship ec1b8ca1-f91e-4d4c-9ff4-9b7889463e85
+	fromColumn: 'Donors'.'blood_group'
+	toColumn: 'Blood Groups'.'blood_group'
+
+relationship 4b0dbb41-8d52-48f1-942c-3fe860e7a113
+	fromColumn: 'Daily Stock'.'stock_date'
+	toColumn: 'Date'.'Date'
+
+relationship e2acf72f-9e57-4f7a-a0ee-89aed453dd32
+	fromColumn: 'Daily Stock'.'bank_id'
+	toColumn: 'Centres'.'bank_id'
+
+relationship 3139d32c-93cd-49bf-9c94-1cf0dc98d2c1
+	fromColumn: 'Daily Stock'.'component'
+	toColumn: 'Components'.'component'
+
+relationship a9488d99-0bbb-4599-91ce-5dd2b45ed1f0
+	fromColumn: 'Daily Stock'.'blood_group'
+	toColumn: 'Blood Groups'.'blood_group'
+
+relationship fc377a4c-4a15-444d-85e7-ce8a3a578a8e
+	fromColumn: 'Transfers'.'transfer_date'
+	toColumn: 'Date'.'Date'
+
+relationship ddd1dfb2-3b98-4ef8-9af6-1a26146d3f31
+	fromColumn: 'Transfers'.'to_bank_id'
+	toColumn: 'Centres'.'bank_id'
+
+relationship 7412b293-4729-4739-a14f-f3d719db3ad0
+	fromColumn: 'Transfers'.'component'
+	toColumn: 'Components'.'component'
+
+relationship 29a3b2e9-5d65-4441-9588-42dea2bc372f
+	fromColumn: 'Transfers'.'blood_group'
+	toColumn: 'Blood Groups'.'blood_group'
+
+relationship ab9099a4-35a2-40ae-9af3-05535ec42e08
+	fromColumn: 'Forecast'.'week_start'
+	toColumn: 'Date'.'Date'
+
+relationship aefcfad8-efc8-4849-b3aa-7efe4458a885
+	fromColumn: 'Forecast'.'bank_id'
+	toColumn: 'Centres'.'bank_id'
+
+relationship a28defe3-9bf0-4273-9247-6f57a5e5a5ab
+	fromColumn: 'Forecast'.'component'
+	toColumn: 'Components'.'component'
+
+relationship 3eabedcb-baa8-4dd4-88bd-64072bcfbe01
+	fromColumn: 'Policy Scenario'.'month'
+	toColumn: 'Date'.'Date'
+
+relationship 451b4cf3-6123-4df7-b656-af7229d4beef
+	fromColumn: 'Policy Scenario'.'component'
+	toColumn: 'Components'.'component'
+
+relationship b02b61c4-a3d7-4628-ace6-6fa2fd5166e6
+	fromColumn: 'Recommended Transfers'.'to_bank_id'
+	toColumn: 'Centres'.'bank_id'
+
+relationship 5304317f-af42-412f-b838-b3268e944239
+	fromColumn: 'Recommended Transfers'.'component'
+	toColumn: 'Components'.'component'
+
+relationship 0e51f30d-c6a7-4e39-84b0-32ccd7c524a5
+	fromColumn: 'Recommended Transfers'.'blood_group'
+	toColumn: 'Blood Groups'.'blood_group'
+
+relationship ce177b4e-0837-48a3-9261-a7ab3aa2e4f9
+	fromColumn: 'Donor Recall List'.'home_bank_id'
+	toColumn: 'Centres'.'bank_id'
+
+relationship 10f1bc81-448a-4a9e-a6b2-bc5b50c187fc
+	fromColumn: 'Donor Recall List'.'blood_group'
+	toColumn: 'Blood Groups'.'blood_group'

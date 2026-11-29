@@ -1,0 +1,513 @@
+table _Measures
+	lineageTag: d5f25073-f414-42b1-a442-9ebbda7b9095
+
+	measure 'Units Requested' = SUM ( Requests[units_requested] )
+		lineageTag: bc10fa52-bf5d-4fdf-89c8-d2ab6b44fa8d
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Units Issued' = SUM ( Requests[units_issued] )
+		lineageTag: e5d6f6e6-9a6e-42f5-8cc4-29038bcf53a1
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Units Unfilled' = SUM ( Requests[units_unfilled] )
+		lineageTag: 45df16b6-382c-443f-bcfc-9b793875394c
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Fill Rate %' = DIVIDE ( [Units Issued], [Units Requested] )
+		lineageTag: 638c254c-076e-4bba-bc53-08bf6f92f25e
+		formatString: 0.0%
+		displayFolder: 1 Demand & fill
+
+	measure 'Emergency Fill Rate %' = CALCULATE ( [Fill Rate %], Requests[urgency] = "Emergency" )
+		lineageTag: cc530e36-addc-4e13-ab3b-4d37560c95ee
+		formatString: 0.0%
+		displayFolder: 1 Demand & fill
+
+	measure 'Routine Fill Rate %' = CALCULATE ( [Fill Rate %], Requests[urgency] = "Routine" )
+		lineageTag: d72b6108-2a40-4f12-b963-f37f67814c1f
+		formatString: 0.0%
+		displayFolder: 1 Demand & fill
+
+	measure 'Request Lines' = COUNTROWS ( Requests )
+		lineageTag: fb10987f-20ac-4703-ab67-146a77a6e17c
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Fully Filled Lines %' = DIVIDE ( CALCULATE ( [Request Lines], Requests[fill_status] = "Full" ), [Request Lines] )
+		lineageTag: e82c7d7b-06e7-45f9-88bc-539c9f4c3b79
+		formatString: 0.0%
+		displayFolder: 1 Demand & fill
+
+	measure 'Unfilled Lines' = CALCULATE ( [Request Lines], Requests[fill_status] = "Unfilled" )
+		lineageTag: a9ba5a27-907b-4e36-9786-48f864de82e6
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Units Substituted' = SUM ( Requests[units_substituted] )
+		lineageTag: 6db99102-a48b-4dbe-957d-94a106f028ff
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Substitution %' = DIVIDE ( [Units Substituted], [Units Issued] )
+		lineageTag: 2e85cb21-7631-4e9d-9de9-f86322bd3388
+		formatString: 0.0%
+		displayFolder: 1 Demand & fill
+
+	measure 'Units via Transfer' = SUM ( Requests[units_via_transfer] )
+		lineageTag: 53cd6268-610c-4373-8299-9aa40cdf742b
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Median TAT Emergency (min)' = CALCULATE ( MEDIAN ( Requests[tat_minutes] ), Requests[urgency] = "Emergency" )
+		lineageTag: 56666f9f-53ac-4ab9-b467-2cd9362f5e5c
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Median TAT Routine (min)' = CALCULATE ( MEDIAN ( Requests[tat_minutes] ), Requests[urgency] = "Routine" )
+		lineageTag: 473bd358-610e-4a64-a130-1617c2dff335
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Units Requested LY' = CALCULATE ( [Units Requested], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		lineageTag: 6bebac31-d4f8-4d72-b382-1cfdc083b73a
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Demand Growth %' = DIVIDE ( [Units Requested] - [Units Requested LY], [Units Requested LY] )
+		lineageTag: 78660765-14f7-4e8d-95bc-b8d04094dded
+		formatString: 0.0%
+		displayFolder: 1 Demand & fill
+
+	measure 'Fill Rate % LY' = CALCULATE ( [Fill Rate %], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		lineageTag: 0d557b61-8a17-4dfe-bfc0-0dc804f64d86
+		formatString: 0.0%
+		displayFolder: 1 Demand & fill
+
+	measure 'Fill Rate vs LY %' = IF ( NOT ISBLANK ( [Fill Rate % LY] ), [Fill Rate %] - [Fill Rate % LY] )
+		lineageTag: 39669fa7-5997-4043-b3b1-025bfff9f585
+		formatString: 0.0%
+		displayFolder: 1 Demand & fill
+
+	measure 'Units Requested Rolling 12M' = CALCULATE ( [Units Requested], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
+		lineageTag: f510ab53-c7fe-439f-9190-f938a66fd7f7
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Dengue Platelet Units' = CALCULATE ( [Units Requested], Requests[patient_category] = "Dengue", Requests[component] = "PLT" )
+		lineageTag: 07f194f9-c115-4d6d-8a4e-5b70a6d964a3
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Rh Negative Fill Rate %' = CALCULATE ( [Fill Rate %], 'Blood Groups'[rh] = "Negative" )
+		lineageTag: d6d7b3b8-3309-4d35-bf4d-f561f319c125
+		formatString: 0.0%
+		displayFolder: 1 Demand & fill
+
+	measure 'Rh Positive Fill Rate %' = CALCULATE ( [Fill Rate %], 'Blood Groups'[rh] = "Positive" )
+		lineageTag: 3d114802-2702-478b-9f0f-da8d05379ff6
+		formatString: 0.0%
+		displayFolder: 1 Demand & fill
+
+	measure 'Thalassaemia Visits' = CALCULATE ( DISTINCTCOUNT ( Requests[request_id] ), Requests[patient_category] = "Thalassaemia" )
+		lineageTag: 1d48a071-ab61-47b1-b93b-4c3220500494
+		formatString: #,0
+		displayFolder: 1 Demand & fill
+
+	measure 'Thalassaemia Short Visits %' = 
+			VAR visits = CALCULATETABLE ( Requests, Requests[patient_category] = "Thalassaemia" )
+			RETURN DIVIDE ( COUNTROWS ( FILTER ( visits, Requests[units_issued] < Requests[units_requested] ) ), COUNTROWS ( visits ) )
+		lineageTag: 770c7798-37cc-463b-b2a0-345990604f62
+		formatString: 0.0%
+		displayFolder: 1 Demand & fill
+
+	measure 'Referred Lines %' = DIVIDE ( CALCULATE ( [Request Lines], Requests[referred] = 1 ), [Request Lines] )
+		lineageTag: 5e6fea07-c453-4f1d-8199-2fdfb31022f0
+		formatString: 0.0%
+		displayFolder: 1 Demand & fill
+
+	measure 'Units Produced' = CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[source] = "Collected" )
+		lineageTag: f6b751f7-9b74-4245-9b1b-c8952af43ab7
+		formatString: #,0
+		displayFolder: 2 Supply & donors
+
+	measure 'Donor Visits' = COUNTROWS ( Donations )
+		lineageTag: c71d5e60-1d52-46ab-b7e6-427cbf780e3f
+		formatString: #,0
+		displayFolder: 2 Supply & donors
+
+	measure 'Donations Collected' = CALCULATE ( COUNTROWS ( Donations ), Donations[status] = "Collected" )
+		lineageTag: 4fa03f26-f6f7-40cc-a9ec-8e49d1bdb8c0
+		formatString: #,0
+		displayFolder: 2 Supply & donors
+
+	measure 'Deferred Visits' = CALCULATE ( COUNTROWS ( Donations ), Donations[status] = "Deferred" )
+		lineageTag: edcb8cb6-0692-4c63-9424-aed51bac5c15
+		formatString: #,0
+		displayFolder: 2 Supply & donors
+
+	measure 'Deferral %' = DIVIDE ( [Deferred Visits], [Donor Visits] )
+		lineageTag: e87466d7-ad66-41bd-9367-6a024fdc6e1b
+		formatString: 0.0%
+		displayFolder: 2 Supply & donors
+
+	measure 'Components per Bag' = DIVIDE ( [Units Produced], [Donations Collected] )
+		lineageTag: f1043785-658b-4523-a014-1de9f54ad0a2
+		formatString: #,0.0
+		displayFolder: 2 Supply & donors
+
+	measure 'Unique Donors' = DISTINCTCOUNT ( Donations[donor_id] )
+		lineageTag: 9793b9b4-1374-4146-b2c5-bd89b70b3420
+		formatString: #,0
+		displayFolder: 2 Supply & donors
+
+	measure 'Female Donor %' = DIVIDE ( CALCULATE ( [Unique Donors], Donors[gender] = "Female" ), [Unique Donors] )
+		lineageTag: 3e2b6091-a092-452a-94a0-57a7b0cc1b3b
+		formatString: 0.0%
+		displayFolder: 2 Supply & donors
+
+	measure 'Female Deferral %' = CALCULATE ( [Deferral %], Donors[gender] = "Female" )
+		lineageTag: 4d3485c5-c5c1-4eb4-b27b-3d901a16342c
+		formatString: 0.0%
+		displayFolder: 2 Supply & donors
+
+	measure 'Camp Donations' = CALCULATE ( [Donations Collected], Donations[source] = "Camp" )
+		lineageTag: ce3714af-99b4-4350-af2b-99b4d9acd158
+		formatString: #,0
+		displayFolder: 2 Supply & donors
+
+	measure 'Camp Share %' = DIVIDE ( [Camp Donations], [Donations Collected] )
+		lineageTag: 90e0f4a0-fbdd-4933-8bd5-8bf61efd76e9
+		formatString: 0.0%
+		displayFolder: 2 Supply & donors
+
+	measure 'Camps Held' = CALCULATE ( DISTINCTCOUNT ( Donations[camp_id] ), NOT ISBLANK ( Donations[camp_id] ) )
+		lineageTag: 8861fe18-58e2-4888-8a83-81bec85aca46
+		formatString: #,0
+		displayFolder: 2 Supply & donors
+
+	measure 'Avg Units per Camp' = DIVIDE ( [Camp Donations], [Camps Held] )
+		lineageTag: 11a72609-5edd-4bbf-a959-76636daa2e68
+		formatString: #,0.0
+		displayFolder: 2 Supply & donors
+
+	measure 'Replacement Donor %' = DIVIDE ( CALCULATE ( [Donations Collected], Donations[donor_type] = "Replacement" ), [Donations Collected] )
+		lineageTag: 033d2bce-575a-4d2c-a5c5-650c8186a576
+		formatString: 0.0%
+		displayFolder: 2 Supply & donors
+
+	measure 'TTI Reactive Bags' = CALCULATE ( [Donations Collected], NOT Donations[tti_result] IN { "Non-reactive", "Not tested" } )
+		lineageTag: 7d7ddbed-d284-476c-ab88-f83dd97dc9cd
+		formatString: #,0
+		displayFolder: 2 Supply & donors
+
+	measure 'TTI Reactive %' = DIVIDE ( [TTI Reactive Bags], [Donations Collected] )
+		lineageTag: 5cb85aed-f5f6-4c97-aefb-63b11b049863
+		formatString: 0.0%
+		displayFolder: 2 Supply & donors
+
+	measure 'Repeat Donor %' = DIVIDE ( CALCULATE ( COUNTROWS ( Donors ), Donors[donations] >= 2 ), CALCULATE ( COUNTROWS ( Donors ), Donors[donations] >= 1 ) )
+		lineageTag: 75b17a55-d426-4982-a43e-4288a2b5b498
+		formatString: 0.0%
+		displayFolder: 2 Supply & donors
+
+	measure 'Donor Return 12M %' = AVERAGE ( Donors[returned_within_12m] )
+		lineageTag: 2d174fc9-6f7c-45ea-a72a-6d8eb5122df8
+		formatString: 0.0%
+		displayFolder: 2 Supply & donors
+
+	measure 'Eligible Lapsed Donors' = CALCULATE ( COUNTROWS ( Donors ), Donors[eligible_now] = 1, Donors[days_since_last] > 180, Donors[donations] > 0 )
+		lineageTag: a6846099-f729-4951-8591-31d2bbda0242
+		formatString: #,0
+		displayFolder: 2 Supply & donors
+
+	measure 'Donations Collected LY' = CALCULATE ( [Donations Collected], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		lineageTag: eb6c1016-cee6-44d0-9dac-6e8345241ea6
+		formatString: #,0
+		displayFolder: 2 Supply & donors
+
+	measure 'Collections Growth %' = DIVIDE ( [Donations Collected] - [Donations Collected LY], [Donations Collected LY] )
+		lineageTag: 7701f7bb-7bc6-4e1f-864e-e6e389c5b31a
+		formatString: 0.0%
+		displayFolder: 2 Supply & donors
+
+	measure 'Supply Demand Ratio' = DIVIDE ( [Units Produced], [Units Requested] )
+		lineageTag: 97ac6aa8-bb24-48a3-9363-57b66f81cf4f
+		formatString: #,0.0
+		displayFolder: 2 Supply & donors
+
+	measure 'Units Expired' = 
+			CALCULATE (
+			    COUNTROWS ( 'Blood Units' ),
+			    'Blood Units'[status] = "Expired",
+			    'Blood Units'[source] = "Collected",
+			    USERELATIONSHIP ( 'Blood Units'[status_date], 'Date'[Date] )
+			)
+		lineageTag: 3ed8c56c-da09-4fa0-9282-8d8044b591f7
+		formatString: #,0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Units Discarded TTI' = CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[status] = "Discarded - TTI reactive", USERELATIONSHIP ( 'Blood Units'[status_date], 'Date'[Date] ) )
+		lineageTag: 4767d76c-162f-4a24-af43-613cd4aac9a3
+		formatString: #,0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Units Discarded Quality' = CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[status] = "Discarded - quality", USERELATIONSHIP ( 'Blood Units'[status_date], 'Date'[Date] ) )
+		lineageTag: c01f36bf-3e6d-458b-b367-c28de1b294de
+		formatString: #,0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Expiry Rate %' = DIVIDE ( CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[status] = "Expired", 'Blood Units'[source] = "Collected" ), [Units Produced] )
+		lineageTag: ab0e664e-9c3e-42d5-91e1-aa9676f72255
+		formatString: 0.0%
+		displayFolder: 3 Stock & wastage
+
+	measure 'Wastage %' = DIVIDE ( CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[source] = "Collected", 'Blood Units'[status] IN { "Expired", "Discarded - TTI reactive", "Discarded - quality" } ), [Units Produced] )
+		lineageTag: 7e8adee7-0758-4201-961e-16d16105716b
+		formatString: 0.0%
+		displayFolder: 3 Stock & wastage
+
+	measure 'Wasted Value (₹)' = 
+			CALCULATE (
+			    SUMX ( 'Blood Units', RELATED ( Components[processing_cost_inr] ) ),
+			    'Blood Units'[status] = "Expired",
+			    'Blood Units'[source] = "Collected",
+			    USERELATIONSHIP ( 'Blood Units'[status_date], 'Date'[Date] )
+			)
+		lineageTag: 7cd0129d-2e8d-4e87-9334-20e6d9d80b8d
+		formatString: ₹#,0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Median Age at Issue (days)' = CALCULATE ( MEDIAN ( 'Blood Units'[age_at_outcome_days] ), 'Blood Units'[status] = "Issued" )
+		lineageTag: 4223623b-cc3e-4dde-9ad5-cf06364d7c87
+		formatString: #,0
+		displayFolder: 3 Stock & wastage
+
+	measure 'O Neg Given to Other Groups %' = 
+			VAR oneg = CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[status] = "Issued", 'Blood Units'[blood_group] = "O-" )
+			VAR other = CALCULATE ( COUNTROWS ( 'Blood Units' ), 'Blood Units'[status] = "Issued", 'Blood Units'[blood_group] = "O-", 'Blood Units'[issued_to_group] <> "O-" )
+			RETURN DIVIDE ( other, oneg )
+		lineageTag: 989d9d4a-e15c-4666-8797-b2c957207246
+		formatString: 0.0%
+		displayFolder: 3 Stock & wastage
+
+	measure 'Stock Date' = MAX ( 'Daily Stock'[stock_date] )
+		lineageTag: 8e485223-46b9-4991-a14e-b70db380c73a
+		formatString: d mmm yyyy
+		displayFolder: 3 Stock & wastage
+
+	measure 'Stock on Shelf' = 
+			VAR d = [Stock Date]
+			RETURN CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ), 'Daily Stock'[stock_date] = d )
+		lineageTag: 30e912f2-f2b4-4abf-8441-aefd0299436a
+		formatString: #,0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Expiring in 48h' = 
+			VAR d = [Stock Date]
+			RETURN CALCULATE ( SUM ( 'Daily Stock'[expiring_48h] ), 'Daily Stock'[stock_date] = d )
+		lineageTag: 680bac63-b856-4035-bdc9-829015eabb27
+		formatString: #,0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Daily Demand Rate' = 
+			VAR d = [Stock Date]
+			RETURN CALCULATE ( SUM ( 'Daily Stock'[avg_daily_demand] ), 'Daily Stock'[stock_date] = d )
+		lineageTag: 3d85de89-c217-4429-8e20-07247d137018
+		formatString: #,0.0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Days of Cover' = DIVIDE ( [Stock on Shelf], [Daily Demand Rate] )
+		lineageTag: b63b4dc3-a559-4463-b9e1-3ceab0cbc61f
+		formatString: #,0.0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Avg Units on Shelf' = AVERAGEX ( VALUES ( 'Date'[Date] ), CALCULATE ( SUM ( 'Daily Stock'[units_on_shelf] ) ) )
+		lineageTag: 046a0df5-cafd-4613-b2bb-912d7da67785
+		formatString: #,0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Stock-out Shelf Days' = COUNTROWS ( FILTER ( 'Daily Stock', 'Daily Stock'[units_on_shelf] = 0 ) )
+		lineageTag: 6786d506-38ba-4abc-8b53-05e517d2582e
+		formatString: #,0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Safety Stock Days Value' = SELECTEDVALUE ( 'Safety Stock Days'[Safety Stock Days], 3 )
+		lineageTag: a9f948b2-4e63-44bb-be49-3f43b118f68d
+		formatString: #,0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Shelves Below Safety Stock' = 
+			VAR d = [Stock Date]
+			VAR target = [Safety Stock Days Value]
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            CALCULATETABLE ( 'Daily Stock', 'Daily Stock'[stock_date] = d, 'Daily Stock'[component] <> "FFP" ),
+			            'Daily Stock'[units_on_shelf] < target * 'Daily Stock'[avg_daily_demand]
+			        )
+			    )
+		lineageTag: 8db06746-7927-4973-9e78-1fd794e0d3ba
+		formatString: #,0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Units Needed for Safety Stock' = 
+			VAR d = [Stock Date]
+			VAR target = [Safety Stock Days Value]
+			RETURN
+			    SUMX (
+			        CALCULATETABLE ( 'Daily Stock', 'Daily Stock'[stock_date] = d, 'Daily Stock'[component] <> "FFP" ),
+			        MAX ( 0, ROUNDUP ( target * 'Daily Stock'[avg_daily_demand] - 'Daily Stock'[units_on_shelf], 0 ) )
+			    )
+		lineageTag: ff233d5f-6ced-415d-9800-7c0287ea7ff5
+		formatString: #,0
+		displayFolder: 3 Stock & wastage
+
+	measure 'Transfers' = COUNTROWS ( Transfers )
+		lineageTag: 5a104129-54ae-4d1b-8ce6-424dbef59fe6
+		formatString: #,0
+		displayFolder: 4 Transfers & policy
+
+	measure 'Units Transferred' = SUM ( Transfers[units] )
+		lineageTag: 4e7ed827-455a-4762-b428-a656b3ee4d3b
+		formatString: #,0
+		displayFolder: 4 Transfers & policy
+
+	measure 'Avg Transfer Distance km' = AVERAGE ( Transfers[road_km] )
+		lineageTag: b8a6171f-1ee3-4dc4-bb04-8a8b405bfdc9
+		formatString: #,0.0
+		displayFolder: 4 Transfers & policy
+
+	measure 'Scenario Requested' = CALCULATE ( SUM ( 'Policy Scenario'[units_requested] ), 'Policy Scenario'[policy] = "As-is" )
+		lineageTag: be2d740a-1e9b-43bc-90c7-c006314d3441
+		formatString: #,0
+		displayFolder: 4 Transfers & policy
+
+	measure 'Scenario Unfilled As-is' = CALCULATE ( SUM ( 'Policy Scenario'[unfilled] ), 'Policy Scenario'[policy] = "As-is" )
+		lineageTag: b0ae8f08-c31e-4bbc-b36c-b62b892e6161
+		formatString: #,0
+		displayFolder: 4 Transfers & policy
+
+	measure 'Scenario Unfilled Smart' = CALCULATE ( SUM ( 'Policy Scenario'[unfilled] ), 'Policy Scenario'[policy] = "Smart network" )
+		lineageTag: bd1531c8-3764-4bda-b108-d4482f65fafa
+		formatString: #,0
+		displayFolder: 4 Transfers & policy
+
+	measure 'Scenario Unfilled Cut %' = DIVIDE ( [Scenario Unfilled As-is] - [Scenario Unfilled Smart], [Scenario Unfilled As-is] )
+		lineageTag: 96ef2ad6-b97e-4703-86c8-adfe7bf47042
+		formatString: 0.0%
+		displayFolder: 4 Transfers & policy
+
+	measure 'Scenario Expired As-is' = CALCULATE ( SUM ( 'Policy Scenario'[expired] ), 'Policy Scenario'[policy] = "As-is" )
+		lineageTag: 98c7472a-864e-4a13-829c-fc0cfa02eaec
+		formatString: #,0
+		displayFolder: 4 Transfers & policy
+
+	measure 'Scenario Expired Smart' = CALCULATE ( SUM ( 'Policy Scenario'[expired] ), 'Policy Scenario'[policy] = "Smart network" )
+		lineageTag: d52721e7-19bc-443e-bb02-bebb48729a4d
+		formatString: #,0
+		displayFolder: 4 Transfers & policy
+
+	measure 'Scenario Expired Cut %' = DIVIDE ( [Scenario Expired As-is] - [Scenario Expired Smart], [Scenario Expired As-is] )
+		lineageTag: 5c62b3a2-3a3c-463e-8bd6-cee631b1b099
+		formatString: 0.0%
+		displayFolder: 4 Transfers & policy
+
+	measure 'Scenario Fill As-is %' = DIVIDE ( CALCULATE ( SUM ( 'Policy Scenario'[issued] ), 'Policy Scenario'[policy] = "As-is" ), [Scenario Requested] )
+		lineageTag: b540b30e-039f-4a25-8d61-68bd2defe193
+		formatString: 0.0%
+		displayFolder: 4 Transfers & policy
+
+	measure 'Scenario Fill Smart %' = DIVIDE ( CALCULATE ( SUM ( 'Policy Scenario'[issued] ), 'Policy Scenario'[policy] = "Smart network" ), [Scenario Requested] )
+		lineageTag: 0ba6eab9-4639-447b-a067-bdac88bd13d1
+		formatString: 0.0%
+		displayFolder: 4 Transfers & policy
+
+	measure 'Scenario Transfers Smart' = CALCULATE ( SUM ( 'Policy Scenario'[units_transferred] ), 'Policy Scenario'[policy] = "Smart network" )
+		lineageTag: 4ac9778d-8da8-4ee4-8df5-6ac6f96b648a
+		formatString: #,0
+		displayFolder: 4 Transfers & policy
+
+	measure 'Recommended Transfer Units' = SUM ( 'Recommended Transfers'[units] )
+		lineageTag: a34b6cf6-2053-4a42-b1af-db65b289f224
+		formatString: #,0
+		displayFolder: 4 Transfers & policy
+
+	measure 'Recommended Transfers Count' = COUNTROWS ( 'Recommended Transfers' )
+		lineageTag: 1a432f0a-7daa-49f0-80b6-fce2de53790a
+		formatString: #,0
+		displayFolder: 4 Transfers & policy
+
+	measure 'Actual Weekly Units' = CALCULATE ( SUM ( Forecast[units] ), Forecast[kind] = "Actual" )
+		lineageTag: 48ca7651-92f5-4f7b-8323-d342df6a8f93
+		formatString: #,0
+		displayFolder: 5 Forecast & recall
+
+	measure 'Back-test Forecast' = CALCULATE ( SUM ( Forecast[forecast] ), Forecast[kind] = "Back-test" )
+		lineageTag: 5738811d-70c2-403f-ba8d-03aa782a65e0
+		formatString: #,0
+		displayFolder: 5 Forecast & recall
+
+	measure 'Forecast Units' = CALCULATE ( SUM ( Forecast[forecast] ), Forecast[kind] = "Forecast" )
+		lineageTag: 40a26c60-0d27-4659-b72a-da9b2f32751e
+		formatString: #,0
+		displayFolder: 5 Forecast & recall
+
+	measure 'Forecast Low' = CALCULATE ( SUM ( Forecast[lo] ), Forecast[kind] IN { "Forecast", "Back-test" } )
+		lineageTag: 1d34d08e-7a4c-45d4-9c99-e04cf0e98b3b
+		formatString: #,0
+		displayFolder: 5 Forecast & recall
+
+	measure 'Forecast High' = CALCULATE ( SUM ( Forecast[hi] ), Forecast[kind] IN { "Forecast", "Back-test" } )
+		lineageTag: 7de31a51-6694-4343-90ba-58e3d2762bdc
+		formatString: #,0
+		displayFolder: 5 Forecast & recall
+
+	measure 'Back-test WAPE %' = 
+			VAR bt = FILTER ( Forecast, Forecast[kind] = "Back-test" )
+			RETURN DIVIDE ( SUMX ( bt, ABS ( Forecast[units] - Forecast[forecast] ) ), SUMX ( bt, Forecast[units] ) )
+		lineageTag: afbb411a-a123-4a8c-93b7-a88612f70c97
+		formatString: 0.0%
+		displayFolder: 5 Forecast & recall
+
+	measure 'Recall List Donors' = COUNTROWS ( 'Donor Recall List' )
+		lineageTag: cfa701cd-2631-400b-a6d7-94d30db95301
+		formatString: #,0
+		displayFolder: 5 Forecast & recall
+
+	measure 'Avg Return Probability %' = AVERAGE ( 'Donor Recall List'[p_return] )
+		lineageTag: 15ce6a66-4dc8-4a1e-b2f9-e5fa90164161
+		formatString: 0.0%
+		displayFolder: 5 Forecast & recall
+
+	measure 'Selected Centre' = SELECTEDVALUE ( Centres[bank_name], "All blood centres" )
+		lineageTag: 8edddfcd-1e52-4770-bf89-7142fe716b14
+		displayFolder: 6 Labels
+
+	measure 'Fill Rate Colour' = SWITCH ( TRUE (), [Fill Rate %] >= 0.95, "#2E7D32", [Fill Rate %] >= 0.85, "#F2A900", "#C62828" )
+		lineageTag: 989bc4da-9b37-422b-aa8a-616fc3b290d0
+		displayFolder: 6 Labels
+
+	measure 'Cover Colour' = SWITCH ( TRUE (), [Days of Cover] < 2, "#C62828", [Days of Cover] < 5, "#F2A900", [Days of Cover] > 20, "#5B6BBF", "#2E7D32" )
+		lineageTag: c693da11-39c6-41ca-9e50-aa42ca6dfda1
+		displayFolder: 6 Labels
+
+	measure 'Headline' = 
+			[Selected Centre] & ": " & FORMAT ( [Fill Rate %], "0.0%" ) & " of requested units issued, "
+			    & FORMAT ( [Units Unfilled], "#,0" ) & " short, " & FORMAT ( [Units Expired], "#,0" ) & " expired"
+		lineageTag: e893be3d-7354-4a6f-a160-745985c7504b
+		displayFolder: 6 Labels
+
+	column 'Value'
+		dataType: int64
+		isHidden
+		lineageTag: 96a9954f-dc33-41f9-8c1f-55ab715629ee
+		summarizeBy: sum
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { 0 }
+

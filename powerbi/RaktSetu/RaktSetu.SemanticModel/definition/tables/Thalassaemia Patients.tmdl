@@ -1,0 +1,64 @@
+table 'Thalassaemia Patients'
+	lineageTag: 8f15ba58-fce6-4504-87f8-424daae65fc1
+
+	column 'patient_id'
+		dataType: string
+		isKey
+		lineageTag: c1581092-f335-4ba3-913a-7052986f9025
+		summarizeBy: none
+		sourceColumn: patient_id
+
+	column 'hospital_id'
+		dataType: string
+		lineageTag: d0a44432-9cd6-4852-b14c-7df4e4347d51
+		summarizeBy: none
+		sourceColumn: hospital_id
+
+	column 'blood_group'
+		dataType: string
+		lineageTag: 6d3ee1dc-8139-4443-a45b-712eb8225688
+		summarizeBy: none
+		sourceColumn: blood_group
+
+	column 'age'
+		dataType: int64
+		formatString: 0
+		lineageTag: 722764e6-8c41-461b-a827-a1b9d4a02e53
+		summarizeBy: none
+		sourceColumn: age
+
+	column 'interval_days'
+		dataType: int64
+		formatString: 0
+		lineageTag: dc8aee30-be60-43f7-a8be-9288e5af6e39
+		summarizeBy: none
+		sourceColumn: interval_days
+
+	column 'units_per_visit'
+		dataType: int64
+		formatString: 0
+		lineageTag: c074718e-425a-409f-b337-c59979844388
+		summarizeBy: none
+		sourceColumn: units_per_visit
+
+	partition 'Thalassaemia Patients' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "dim_thalassaemia_patient.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"patient_id", "hospital_id", "blood_group", "age", "interval_days", "units_per_visit"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"age", "interval_days", "units_per_visit"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"patient_id", type text},
+				        {"hospital_id", type text},
+				        {"blood_group", type text},
+				        {"age", Int64.Type},
+				        {"interval_days", Int64.Type},
+				        {"units_per_visit", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

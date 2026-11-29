@@ -1,0 +1,11 @@
+bank_id,bank_name,city,area,district,lat,lon,ownership,component_lab,platelet_lab,sagm,manager_email,storage_solution
+PUN-C,Pune Central Blood Centre,Pune,Shivajinagar,Pune,18.5308,73.8475,Government,True,True,True,manager.punc@raktsetu.example,SAGM (42-day red cells)
+PUN-H,Hadapsar Seva Blood Centre,Pune,Hadapsar,Pune,18.5089,73.926,Charitable trust,True,True,True,manager.punh@raktsetu.example,SAGM (42-day red cells)
+PCMC,Pimpri-Chinchwad Municipal Blood Centre,Pimpri-Chinchwad,Pimpri,Pune,18.6298,73.7997,Municipal,True,True,False,manager.pcmc@raktsetu.example,CPDA-1 (35-day red cells)
+BAR,Baramati Rural Blood Centre,Baramati,Baramati,Pune,18.1514,74.5815,Charitable trust,False,False,False,manager.bar@raktsetu.example,CPDA-1 (35-day red cells)
+KOP,Kolhapur District Blood Centre,Kolhapur,CPR Chowk,Kolhapur,16.705,74.2433,Government,True,True,True,manager.kop@raktsetu.example,SAGM (42-day red cells)
+ICH,Ichalkaranji Textile City Blood Centre,Ichalkaranji,Ichalkaranji,Kolhapur,16.691,74.4605,Charitable trust,False,False,False,manager.ich@raktsetu.example,CPDA-1 (35-day red cells)
+SAN,Sangli-Miraj Blood Centre,Sangli,Miraj Road,Sangli,16.8524,74.5815,Charitable trust,True,True,False,manager.san@raktsetu.example,CPDA-1 (35-day red cells)
+SAT,Satara Civil Blood Centre,Satara,Civil Hospital,Satara,17.6805,74.0183,Government,True,False,False,manager.sat@raktsetu.example,CPDA-1 (35-day red cells)
+KAR,Karad Krishna Valley Blood Centre,Karad,Karad,Satara,17.289,74.1818,Hospital-based (private),False,False,False,manager.kar@raktsetu.example,CPDA-1 (35-day red cells)
+SOL,Solapur Siddheshwar Blood Centre,Solapur,Railway Lines,Solapur,17.6599,75.9064,Government,True,True,False,manager.sol@raktsetu.example,CPDA-1 (35-day red cells)

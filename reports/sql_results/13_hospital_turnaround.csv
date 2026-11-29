@@ -1,0 +1,16 @@
+hospital_id,hospital_name,bank_id,emergency_units,emergency_fill_pct,median_tat_minutes,units_from_other_centres
+H36,Karad Maternity & Child Hospital,KAR,1204,72.0,40.0,0
+H35,Karad Multispeciality Hospital,KAR,2526,76.5,40.0,0
+H34,Karad General Hospital,KAR,3147,82.3,39.0,0
+H17,Baramati Maternity & Child Hospital,BAR,1133,88.3,40.0,41
+H31,Satara Multispeciality Hospital,SAT,3303,89.0,40.0,165
+H33,Satara Trauma & Ortho Centre,SAT,2557,89.0,39.0,81
+H16,Baramati Multispeciality Hospital,BAR,1994,89.1,40.0,93
+H28,Sangli Maternity & Child Hospital,SAN,1721,89.1,39.0,0
+H40,Solapur Trauma & Ortho Centre,SOL,2467,89.5,41.0,0
+H29,Sangli Trauma & Ortho Centre,SAN,2451,89.7,40.0,0
+H30,Satara General Hospital,SAT,4323,90.3,41.0,231
+H39,Solapur Maternity & Child Hospital,SOL,1602,90.6,40.0,0
+H25,Ichalkaranji Maternity & Child Hospital,ICH,1225,90.9,41.0,0
+H27,Sangli Multispeciality Hospital,SAN,3339,90.9,41.0,0
+H32,Satara Maternity & Child Hospital,SAT,1614,91.1,39.0,97

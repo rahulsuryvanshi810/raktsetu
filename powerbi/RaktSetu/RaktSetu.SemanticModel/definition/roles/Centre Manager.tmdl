@@ -1,0 +1,5 @@
+role 'Centre Manager'
+	modelPermission: read
+
+	tablePermission Centres = [manager_email] = USERPRINCIPALNAME()
+

@@ -1,0 +1,208 @@
+{
+  "findings": {
+    "period": "01 Dec 2024 - 28 Nov 2026",
+    "centres": 10,
+    "hospitals": 40,
+    "donors": 111478,
+    "donations_collected": 154533,
+    "donor_visits": 162014,
+    "deferral_pct": 4.6,
+    "deferral_pct_female": 15.0,
+    "female_donor_share_pct": 11.0,
+    "units_produced": 344520,
+    "camps": 966,
+    "units_requested": 252900,
+    "units_issued": 224559,
+    "fill_rate_pct": 88.8,
+    "units_unfilled": 28341,
+    "emergency_fill_pct": 94.4,
+    "routine_fill_pct": 82.1,
+    "units_expired": 63250,
+    "wastage_pct": 21.4,
+    "by_component": {
+      "PRBC": {
+        "produced": 135065,
+        "expired": 11274,
+        "expired_pct": 8.3,
+        "requested": 129325,
+        "issued": 120329,
+        "fill_pct": 93.0,
+        "unfilled": 8996
+      },
+      "FFP": {
+        "produced": 135065,
+        "expired": 33424,
+        "expired_pct": 24.7,
+        "requested": 51250,
+        "issued": 51250,
+        "fill_pct": 100.0,
+        "unfilled": 0
+      },
+      "PLT": {
+        "produced": 54922,
+        "expired": 17077,
+        "expired_pct": 31.1,
+        "requested": 51267,
+        "issued": 35598,
+        "fill_pct": 69.4,
+        "unfilled": 15669
+      },
+      "WB": {
+        "produced": 19468,
+        "expired": 1475,
+        "expired_pct": 7.6,
+        "requested": 21058,
+        "issued": 17382,
+        "fill_pct": 82.5,
+        "unfilled": 3676
+      }
+    },
+    "paradox_month_pct": 95.8,
+    "plt_fill_dengue_pct": 54.5,
+    "plt_fill_offseason_pct": 85.1,
+    "plt_expired_offseason_pct": 46.3,
+    "plt_expired_dengue_pct": 8.7,
+    "dengue_peak_x": 22.7,
+    "rbc_fill_summer_pct": 86.2,
+    "rbc_fill_winter_pct": 95.8,
+    "collections_may_vs_feb_pct": -44.0,
+    "camps_may": 51,
+    "camps_feb": 94,
+    "substituted_units": 9656,
+    "oneg_to_other_groups_pct": 22.1,
+    "neg_group_fill_pct": 73.2,
+    "pos_group_fill_pct": 92.3,
+    "thal_patients": 238,
+    "thal_visits": 6862,
+    "thal_visits_short_pct": 12.6,
+    "thal_short_summer_pct": 23.7,
+    "best_fill_centre": [
+      "PUN-C",
+      95.8
+    ],
+    "worst_fill_centre": [
+      "KAR",
+      70.0
+    ],
+    "most_expiry_centre": [
+      "PUN-C",
+      26.2
+    ],
+    "rural_wb_fill_pct": 82.5,
+    "referred_lines_pct": 5.1,
+    "ffp_on_shelf": 65409,
+    "ffp_expired": 33424,
+    "ffp_supply_to_demand_x": 2.6,
+    "return_12m_pct": 43.0,
+    "repeat_donor_share_pct": 33.7,
+    "eligible_lapsed_donors": 66633,
+    "replacement_tti_x": 2.1,
+    "tti_reactive_pct": 1.7,
+    "camp_best_type": [
+      "Political / social group",
+      231.4
+    ],
+    "walkin_share_pct": 38.4,
+    "prbc_median_age_at_issue": 19.0,
+    "median_tat_emergency_min": 40.0,
+    "median_tat_transfer_min": 134.0,
+    "scenario": {
+      "asis_unfilled": 28341,
+      "smart_unfilled": 20858,
+      "unfilled_cut_pct": 26.4,
+      "asis_fill_pct": 88.8,
+      "smart_fill_pct": 91.8,
+      "asis_expired": 63250,
+      "smart_expired": 55996,
+      "expired_cut_pct": 11.5,
+      "extra_units_issued": 7483,
+      "asis_transferred": 2164,
+      "smart_transferred": 21906
+    },
+    "scenario_by_component": {
+      "PRBC": {
+        "asis_fill": 93.0,
+        "smart_fill": 95.7,
+        "asis_expired": 11274,
+        "smart_expired": 8039
+      },
+      "FFP": {
+        "asis_fill": 100.0,
+        "smart_fill": 100.0,
+        "asis_expired": 33424,
+        "smart_expired": 33424
+      },
+      "PLT": {
+        "asis_fill": 69.4,
+        "smart_fill": 75.7,
+        "asis_expired": 17077,
+        "smart_expired": 13905
+      },
+      "WB": {
+        "asis_fill": 82.5,
+        "smart_fill": 86.7,
+        "asis_expired": 1475,
+        "smart_expired": 628
+      }
+    }
+  },
+  "forecast": {
+    "wape": {
+      "naive_ma8": 21.4,
+      "seasonal_naive": 19.9,
+      "seasonal_index": 15.0,
+      "gradient_boosting": 21.6
+    },
+    "wape_by_component": {
+      "FFP": {
+        "naive_ma8": 18.4,
+        "seasonal_naive": 24.5,
+        "seasonal_index": 17.9,
+        "gradient_boosting": 27.2
+      },
+      "PLT": {
+        "naive_ma8": 37.6,
+        "seasonal_naive": 25.3,
+        "seasonal_index": 18.1,
+        "gradient_boosting": 22.9
+      },
+      "PRBC": {
+        "naive_ma8": 12.1,
+        "seasonal_naive": 13.8,
+        "seasonal_index": 11.3,
+        "gradient_boosting": 18.2
+      },
+      "WB": {
+        "naive_ma8": 15.1,
+        "seasonal_naive": 22.8,
+        "seasonal_index": 17.0,
+        "gradient_boosting": 23.6
+      }
+    },
+    "winner": "seasonal_index",
+    "interval_coverage_pct": 79.9,
+    "backtest_weeks": 13,
+    "horizon_weeks": 8,
+    "train_rows": 299,
+    "series": 23
+  },
+  "donor_model": {
+    "auc_logistic": 0.678,
+    "auc_gbm": 0.703,
+    "model": "Gradient boosting",
+    "top20_lift": 1.54,
+    "cohort": 57729,
+    "base_return_pct": 43.0,
+    "return_by_channel": {
+      "Corporate / IT park": 52.9,
+      "Housing society": 49.5,
+      "Government office": 48.7,
+      "Walk-in": 47.5,
+      "Religious / festival": 44.0,
+      "Political / social group": 33.3,
+      "College": 30.9
+    },
+    "recall_candidates": 66633,
+    "expected_returns_top1000": 679
+  }
+}

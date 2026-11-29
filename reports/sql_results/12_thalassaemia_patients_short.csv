@@ -1,0 +1,21 @@
+patient_id,blood_group,age,hospital_name,visits,short_visits,short_pct,short_in_may_june
+T194,O-,4,Satara General Hospital,34,16,47.1,4
+T178,B-,3,Satara General Hospital,28,16,57.1,4
+T192,O-,2,Satara General Hospital,26,13,50.0,3
+T222,B-,4,Solapur General Hospital,35,12,34.3,4
+T234,O-,21,Solapur General Hospital,30,11,36.7,2
+T054,A-,25,Pune General Hospital,25,11,44.0,2
+T047,B+,8,Pune General Hospital,31,10,32.3,4
+T150,O+,23,Sangli General Hospital,32,9,28.1,3
+T085,A-,11,Pimpri-Chinchwad General Hospital,25,9,36.0,3
+T017,B-,16,Pune General Hospital,33,8,24.2,3
+T163,B+,5,Sangli General Hospital,33,8,24.2,3
+T035,A+,12,Pune General Hospital,31,8,25.8,2
+T040,B+,2,Pune General Hospital,30,8,26.7,5
+T231,B+,7,Solapur General Hospital,35,7,20.0,2
+T137,B+,13,Sangli General Hospital,34,7,20.6,4
+T217,O+,7,Solapur General Hospital,33,7,21.2,0
+T229,B+,11,Solapur General Hospital,33,7,21.2,1
+T071,B-,10,Pimpri-Chinchwad General Hospital,31,7,22.6,0
+T166,B-,19,Sangli General Hospital,31,7,22.6,2
+T059,O+,19,Pune General Hospital,30,7,23.3,4

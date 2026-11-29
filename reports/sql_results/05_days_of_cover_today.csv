@@ -1,0 +1,129 @@
+bank_id,component,blood_group,units_on_shelf,avg_daily_demand,days_of_cover,expiring_48h,stock_status
+PUN-C,PRBC,O-,0,0.27,0.0,0,1 Stock-out
+PUN-C,PRBC,B-,0,0.79,0.0,0,1 Stock-out
+PUN-C,PRBC,A-,0,0.43,0.0,0,1 Stock-out
+PUN-C,PRBC,AB-,0,0.31,0.0,0,1 Stock-out
+PUN-C,PLT,O+,0,7.99,0.0,0,1 Stock-out
+PUN-C,PLT,B+,0,6.54,0.0,0,1 Stock-out
+PUN-C,PLT,A+,0,4.57,0.0,0,1 Stock-out
+PUN-C,PLT,O-,0,0.01,0.0,0,1 Stock-out
+PUN-C,PLT,B-,0,0.17,0.0,0,1 Stock-out
+PUN-C,PLT,A-,0,0.04,0.0,0,1 Stock-out
+PUN-C,PLT,AB-,0,0.26,0.0,0,1 Stock-out
+PUN-H,PRBC,B+,0,9.59,0.0,0,1 Stock-out
+PUN-H,PRBC,A+,0,5.73,0.0,0,1 Stock-out
+PUN-H,PRBC,O-,0,0.46,0.0,0,1 Stock-out
+PUN-H,PRBC,A-,0,0.12,0.0,0,1 Stock-out
+PUN-H,PLT,O+,0,9.35,0.0,0,1 Stock-out
+PUN-H,PLT,B+,0,7.6,0.0,0,1 Stock-out
+PUN-H,PLT,A+,0,6.16,0.0,0,1 Stock-out
+PUN-H,PLT,AB+,0,2.51,0.0,0,1 Stock-out
+PUN-H,PLT,O-,0,0.24,0.0,0,1 Stock-out
+PUN-H,PLT,B-,0,0.2,0.0,0,1 Stock-out
+PUN-H,PLT,A-,0,0.06,0.0,0,1 Stock-out
+PUN-H,PLT,AB-,0,0.09,0.0,0,1 Stock-out
+PCMC,PRBC,AB-,0,0.14,0.0,0,1 Stock-out
+PCMC,PLT,O+,0,6.46,0.0,0,1 Stock-out
+PCMC,PLT,B+,0,7.23,0.0,0,1 Stock-out
+PCMC,PLT,A+,0,3.88,0.0,0,1 Stock-out
+PCMC,PLT,AB+,0,0.47,0.0,0,1 Stock-out
+PCMC,PLT,O-,0,0.19,0.0,0,1 Stock-out
+PCMC,PLT,B-,0,0.54,0.0,0,1 Stock-out
+PCMC,PLT,A-,0,0.0,0.0,0,1 Stock-out
+PCMC,PLT,AB-,0,0.0,0.0,0,1 Stock-out
+KOP,PRBC,B+,0,10.77,0.0,0,1 Stock-out
+KOP,PRBC,A+,0,6.87,0.0,0,1 Stock-out
+KOP,PRBC,B-,0,0.26,0.0,0,1 Stock-out
+KOP,PRBC,A-,0,0.17,0.0,0,1 Stock-out
+KOP,PLT,A+,0,4.86,0.0,0,1 Stock-out
+KOP,PLT,B-,0,0.21,0.0,0,1 Stock-out
+KOP,PLT,A-,0,0.15,0.0,0,1 Stock-out
+KOP,PLT,AB-,0,0.0,0.0,0,1 Stock-out
+ICH,WB,B+,0,4.23,0.0,0,1 Stock-out
+ICH,WB,A+,0,2.64,0.0,0,1 Stock-out
+ICH,WB,A-,0,0.07,0.0,0,1 Stock-out
+ICH,WB,AB-,0,0.0,0.0,0,1 Stock-out
+SAN,PRBC,O-,0,0.23,0.0,0,1 Stock-out
+SAN,PRBC,B-,0,0.36,0.0,0,1 Stock-out
+SAN,PRBC,AB-,0,0.14,0.0,0,1 Stock-out
+SAN,PLT,O+,0,6.47,0.0,0,1 Stock-out
+SAN,PLT,B+,0,7.42,0.0,0,1 Stock-out
+SAN,PLT,A+,0,4.54,0.0,0,1 Stock-out
+SAN,PLT,AB+,0,2.19,0.0,0,1 Stock-out
+SAN,PLT,O-,0,0.23,0.0,0,1 Stock-out
+SAN,PLT,B-,0,0.29,0.0,0,1 Stock-out
+SAN,PLT,A-,0,0.37,0.0,0,1 Stock-out
+SAN,PLT,AB-,0,0.04,0.0,0,1 Stock-out
+KAR,WB,O-,0,0.2,0.0,0,1 Stock-out
+KAR,WB,B-,0,0.12,0.0,0,1 Stock-out
+KAR,WB,A-,0,0.17,0.0,0,1 Stock-out
+SOL,PRBC,O+,0,8.17,0.0,0,1 Stock-out
+SOL,PRBC,B+,0,6.76,0.0,0,1 Stock-out
+SOL,PRBC,A+,0,5.31,0.0,0,1 Stock-out
+SOL,PRBC,AB+,0,1.37,0.0,0,1 Stock-out
+SOL,PRBC,O-,0,0.2,0.0,0,1 Stock-out
+SOL,PRBC,B-,0,0.34,0.0,0,1 Stock-out
+SOL,PRBC,A-,0,0.09,0.0,0,1 Stock-out
+SOL,PRBC,AB-,0,0.08,0.0,0,1 Stock-out
+SOL,PLT,O+,0,4.98,0.0,0,1 Stock-out
+SOL,PLT,A+,0,2.69,0.0,0,1 Stock-out
+SOL,PLT,AB+,0,1.11,0.0,0,1 Stock-out
+SOL,PLT,O-,0,0.0,0.0,0,1 Stock-out
+SOL,PLT,B-,0,0.03,0.0,0,1 Stock-out
+SOL,PLT,AB-,0,0.0,0.0,0,1 Stock-out
+PUN-H,PRBC,O+,2,9.66,0.2,0,2 Critical (<2 days)
+SAN,PRBC,A+,3,4.03,0.7,0,2 Critical (<2 days)
+SAN,PRBC,O+,5,6.41,0.8,0,2 Critical (<2 days)
+SAN,PRBC,B+,5,6.22,0.8,0,2 Critical (<2 days)
+KOP,PLT,O+,5,5.04,1.0,0,2 Critical (<2 days)
+PUN-C,PLT,AB+,1,0.72,1.4,0,2 Critical (<2 days)
+KOP,PLT,B+,7,4.04,1.7,3,2 Critical (<2 days)
+PUN-H,PRBC,B-,1,0.57,1.8,0,2 Critical (<2 days)
+ICH,WB,AB+,2,1.0,2.0,0,2 Critical (<2 days)
+SOL,PLT,B+,4,1.95,2.0,2,3 Low (2-5 days)
+SAN,PRBC,AB+,3,1.3,2.3,0,3 Low (2-5 days)
+KOP,PRBC,O+,25,9.73,2.6,0,3 Low (2-5 days)
+KOP,PLT,AB+,2,0.69,2.9,1,3 Low (2-5 days)
+KOP,PRBC,O-,1,0.33,3.0,0,3 Low (2-5 days)
+KOP,PLT,O-,1,0.24,4.1,0,3 Low (2-5 days)
+ICH,WB,O+,16,3.58,4.5,0,3 Low (2-5 days)
+KAR,WB,B+,23,3.56,6.5,0,4 Healthy
+KOP,PRBC,AB+,18,2.5,7.2,0,4 Healthy
+BAR,WB,O-,1,0.11,8.8,0,4 Healthy
+PUN-H,PRBC,AB+,17,1.4,12.2,0,4 Healthy
+PUN-C,PRBC,O+,175,13.01,13.5,0,4 Healthy
+BAR,WB,O+,48,3.41,14.1,5,4 Healthy
+BAR,WB,B-,1,0.07,14.3,1,4 Healthy
+BAR,WB,A+,27,1.73,15.6,9,4 Healthy
+PUN-C,PRBC,AB+,41,2.39,17.1,0,4 Healthy
+SAT,PRBC,B-,4,0.23,17.5,0,4 Healthy
+KAR,WB,O+,71,3.63,19.5,0,4 Healthy
+BAR,WB,A-,1,0.02,20.0,1,4 Healthy
+BAR,WB,AB-,1,0.01,20.0,0,4 Healthy
+KOP,PRBC,AB-,1,0.05,20.0,0,4 Healthy
+KAR,WB,AB-,1,0.02,20.0,0,4 Healthy
+SOL,PLT,A-,1,0.03,20.0,1,4 Healthy
+PUN-C,PRBC,A+,158,7.0,22.6,0,5 Over-stocked (>20 days)
+BAR,WB,B+,61,2.47,24.7,32,5 Over-stocked (>20 days)
+SAT,PRBC,B+,155,5.71,27.1,0,5 Over-stocked (>20 days)
+SAT,PRBC,AB+,36,1.26,28.5,0,5 Over-stocked (>20 days)
+PUN-C,PRBC,B+,271,9.14,29.7,0,5 Over-stocked (>20 days)
+KAR,WB,AB+,16,0.51,31.6,0,5 Over-stocked (>20 days)
+KAR,WB,A+,62,1.95,31.8,0,5 Over-stocked (>20 days)
+SAT,PRBC,O-,7,0.21,33.7,0,5 Over-stocked (>20 days)
+PCMC,PRBC,A-,6,0.17,35.9,0,5 Over-stocked (>20 days)
+SAT,PRBC,O+,185,5.13,36.0,0,5 Over-stocked (>20 days)
+PCMC,PRBC,B+,351,9.32,37.7,0,5 Over-stocked (>20 days)
+PCMC,PRBC,A+,263,6.86,38.3,0,5 Over-stocked (>20 days)
+PCMC,PRBC,AB+,68,1.73,39.4,0,5 Over-stocked (>20 days)
+PCMC,PRBC,O+,381,9.65,39.5,0,5 Over-stocked (>20 days)
+BAR,WB,AB+,14,0.35,39.7,8,5 Over-stocked (>20 days)
+ICH,WB,B-,2,0.04,40.0,0,5 Over-stocked (>20 days)
+SAN,PRBC,A-,2,0.0,40.0,0,5 Over-stocked (>20 days)
+SAT,PRBC,A+,135,3.17,42.7,0,5 Over-stocked (>20 days)
+PCMC,PRBC,B-,11,0.23,48.5,0,5 Over-stocked (>20 days)
+ICH,WB,O-,3,0.01,60.0,0,5 Over-stocked (>20 days)
+PCMC,PRBC,O-,13,0.18,73.4,0,5 Over-stocked (>20 days)
+PUN-H,PRBC,AB-,4,0.04,80.0,0,5 Over-stocked (>20 days)
+SAT,PRBC,AB-,4,0.0,80.0,0,5 Over-stocked (>20 days)
+SAT,PRBC,A-,7,0.04,140.0,0,5 Over-stocked (>20 days)

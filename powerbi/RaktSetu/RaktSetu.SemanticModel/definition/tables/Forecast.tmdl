@@ -1,0 +1,79 @@
+table 'Forecast'
+	lineageTag: 63f2ae24-fc3d-4348-808d-4127610461e3
+
+	column 'bank_id'
+		dataType: string
+		lineageTag: c8fe3ccd-c8b8-49c6-ad30-49cf43e458fc
+		summarizeBy: none
+		sourceColumn: bank_id
+
+	column 'component'
+		dataType: string
+		lineageTag: b253d218-6c4a-47ea-8906-17f2747b6dba
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'week_start'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: c88a618e-fed4-457d-bb02-6576f512c4c3
+		summarizeBy: none
+		sourceColumn: week_start
+
+	column 'kind'
+		dataType: string
+		lineageTag: 7c967f79-b7e9-4aca-a970-65e18e46d534
+		summarizeBy: none
+		sourceColumn: kind
+
+	column 'units'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 37bb3eec-4bf5-4b52-b09d-258c27a0c3d7
+		summarizeBy: sum
+		sourceColumn: units
+
+	column 'forecast'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bc594585-9445-48c0-8ef8-c2d6f7fd5646
+		summarizeBy: sum
+		sourceColumn: forecast
+
+	column 'lo'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 504867ba-bf7b-439b-8f9a-ea4b8acd4e10
+		summarizeBy: sum
+		sourceColumn: lo
+
+	column 'hi'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7a0ecfea-958c-49ba-8cd6-20c20ea2622b
+		summarizeBy: sum
+		sourceColumn: hi
+
+	partition 'Forecast' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "fact_forecast.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"bank_id", "component", "week_start", "kind", "units", "forecast", "lo", "hi"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"week_start", "units", "forecast", "lo", "hi"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"bank_id", type text},
+				        {"component", type text},
+				        {"week_start", type date},
+				        {"kind", type text},
+				        {"units", type number},
+				        {"forecast", type number},
+				        {"lo", type number},
+				        {"hi", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,71 @@
+table 'Daily Stock'
+	lineageTag: 7914c120-c8dc-419f-be35-11287900f7f9
+
+	column 'stock_date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 1825bc54-30be-445f-a835-14f2ceb81f9d
+		summarizeBy: none
+		sourceColumn: stock_date
+
+	column 'bank_id'
+		dataType: string
+		lineageTag: 5ab33edf-6e59-4ed3-a8b3-17fa18d0752b
+		summarizeBy: none
+		sourceColumn: bank_id
+
+	column 'component'
+		dataType: string
+		lineageTag: dd2467ac-778e-4db3-a93d-ffbc6c6fa611
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'blood_group'
+		dataType: string
+		lineageTag: a748dbcf-ac61-4e63-8dde-29a6baa4b71a
+		summarizeBy: none
+		sourceColumn: blood_group
+
+	column 'units_on_shelf'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f844fef-1931-49ee-a56c-0941fbf24050
+		summarizeBy: sum
+		sourceColumn: units_on_shelf
+
+	column 'expiring_48h'
+		dataType: int64
+		formatString: 0
+		lineageTag: ccf3a171-56dc-4907-ba6c-34ab6712303a
+		summarizeBy: sum
+		sourceColumn: expiring_48h
+
+	column 'avg_daily_demand'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 310c0c00-3fa7-4104-9bf9-0e27dc96925e
+		summarizeBy: none
+		sourceColumn: avg_daily_demand
+
+	partition 'Daily Stock' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "fact_stock_daily.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"stock_date", "bank_id", "component", "blood_group", "units_on_shelf", "expiring_48h", "avg_daily_demand"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"stock_date", "units_on_shelf", "expiring_48h", "avg_daily_demand"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"stock_date", type date},
+				        {"bank_id", type text},
+				        {"component", type text},
+				        {"blood_group", type text},
+				        {"units_on_shelf", Int64.Type},
+				        {"expiring_48h", Int64.Type},
+				        {"avg_daily_demand", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

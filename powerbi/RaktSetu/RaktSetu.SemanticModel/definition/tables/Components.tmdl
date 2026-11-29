@@ -1,0 +1,67 @@
+table 'Components'
+	lineageTag: 3c20592f-c04a-46c4-b3b6-3fe1d1843324
+
+	column 'component'
+		dataType: string
+		isKey
+		lineageTag: ce7ae7f6-3982-4cff-8f77-a665ac3c5640
+		summarizeBy: none
+		sourceColumn: component
+		sortByColumn: 'sort_order'
+
+	column 'component_name'
+		dataType: string
+		lineageTag: 0bd4a990-0640-4e0f-a5b8-fd4b32fa2de8
+		summarizeBy: none
+		sourceColumn: component_name
+		sortByColumn: 'sort_order'
+
+	column 'shelf_life_days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c7c7377-79a2-4903-bbe3-3b243eae0032
+		summarizeBy: none
+		sourceColumn: shelf_life_days
+
+	column 'storage'
+		dataType: string
+		lineageTag: 74962764-12a4-4ef0-84bb-b7a9d98868dd
+		summarizeBy: none
+		sourceColumn: storage
+
+	column 'processing_cost_inr'
+		dataType: int64
+		formatString: 0
+		lineageTag: 935f2b0a-a138-4ddc-a2d9-de5d6a18ce4c
+		summarizeBy: none
+		sourceColumn: processing_cost_inr
+
+	column 'sort_order'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 624c69b6-b244-45a7-b7e5-848131c681ec
+		summarizeBy: sum
+		sourceColumn: sort_order
+
+	partition 'Components' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "dim_component.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"component", "component_name", "shelf_life_days", "storage", "processing_cost_inr", "sort_order"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"shelf_life_days", "processing_cost_inr", "sort_order"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"component", type text},
+				        {"component_name", type text},
+				        {"shelf_life_days", Int64.Type},
+				        {"storage", type text},
+				        {"processing_cost_inr", Int64.Type},
+				        {"sort_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

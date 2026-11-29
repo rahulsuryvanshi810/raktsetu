@@ -1,0 +1,80 @@
+table 'Policy Scenario'
+	lineageTag: 87f7e1fb-da4b-49ca-ab5c-f46780bacd64
+
+	column 'policy'
+		dataType: string
+		lineageTag: 82010c62-f5f5-4b22-8e8f-a8e0284d82e5
+		summarizeBy: none
+		sourceColumn: policy
+
+	column 'month'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 118a9d29-2f92-4996-99f1-95d014822f53
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'component'
+		dataType: string
+		lineageTag: dca02eec-acda-4acc-9165-e21098543881
+		summarizeBy: none
+		sourceColumn: component
+
+	column 'units_requested'
+		dataType: int64
+		formatString: 0
+		lineageTag: f10c718b-1eb0-438a-a75d-d5af3c365296
+		summarizeBy: sum
+		sourceColumn: units_requested
+
+	column 'issued'
+		dataType: int64
+		formatString: 0
+		lineageTag: 94340a03-3f07-4814-91d6-3f78e3e9de99
+		summarizeBy: sum
+		sourceColumn: issued
+
+	column 'unfilled'
+		dataType: int64
+		formatString: 0
+		lineageTag: 14fcdd54-9e8f-4965-8a2c-827e98326856
+		summarizeBy: sum
+		sourceColumn: unfilled
+
+	column 'expired'
+		dataType: int64
+		formatString: 0
+		lineageTag: 90b2b633-956b-4c0c-a849-9b926b5252e3
+		summarizeBy: sum
+		sourceColumn: expired
+
+	column 'units_transferred'
+		dataType: int64
+		formatString: 0
+		lineageTag: 42c18a62-ef48-48d5-90fd-9d3f85d51695
+		summarizeBy: sum
+		sourceColumn: units_transferred
+
+	partition 'Policy Scenario' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "fact_policy_scenario.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"policy", "month", "component", "units_requested", "issued", "unfilled", "expired", "units_transferred"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"month", "units_requested", "issued", "unfilled", "expired", "units_transferred"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"policy", type text},
+				        {"month", type date},
+				        {"component", type text},
+				        {"units_requested", Int64.Type},
+				        {"issued", Int64.Type},
+				        {"unfilled", Int64.Type},
+				        {"expired", Int64.Type},
+				        {"units_transferred", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,125 @@
+table 'Donor Recall List'
+	lineageTag: aaf91531-0200-41f0-8768-a84fa76afde6
+
+	column 'rank'
+		dataType: int64
+		formatString: 0
+		lineageTag: ee87905e-4ca4-45ea-8dfa-6a56d12dbc9a
+		summarizeBy: none
+		sourceColumn: rank
+
+	column 'donor_id'
+		dataType: int64
+		formatString: 0
+		lineageTag: e0ccedc5-f05d-476e-9a84-a51aa9d3d7c7
+		summarizeBy: none
+		sourceColumn: donor_id
+
+	column 'home_bank_id'
+		dataType: string
+		lineageTag: e3c43657-1d8c-4bac-83b4-09ef2260e70f
+		summarizeBy: none
+		sourceColumn: home_bank_id
+
+	column 'blood_group'
+		dataType: string
+		lineageTag: 27cb6f2a-8da0-4097-be0f-051b1b66b5a9
+		summarizeBy: none
+		sourceColumn: blood_group
+
+	column 'gender'
+		dataType: string
+		lineageTag: 35ebd32d-9ad6-40ab-8821-2ddb45b89cd9
+		summarizeBy: none
+		sourceColumn: gender
+
+	column 'age_band'
+		dataType: string
+		lineageTag: afffcfd2-341e-440b-97c7-00aab7b56ea7
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column 'donations'
+		dataType: int64
+		formatString: 0
+		lineageTag: 81627cf1-4394-42e6-9a58-7e8aa25d6b29
+		summarizeBy: sum
+		sourceColumn: donations
+
+	column 'last_donation_date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: e87d1c78-e7c4-41c7-8049-7b717d106c60
+		summarizeBy: none
+		sourceColumn: last_donation_date
+
+	column 'days_since_last'
+		dataType: int64
+		formatString: 0
+		lineageTag: a2607723-17a0-4f49-8d01-280fd89a40c0
+		summarizeBy: none
+		sourceColumn: days_since_last
+
+	column 'first_channel'
+		dataType: string
+		lineageTag: 0b49452d-46d4-43f3-9450-281c6c6f7633
+		summarizeBy: none
+		sourceColumn: first_channel
+
+	column 'p_return'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 217d65a0-c568-41cd-9563-f61600e85ece
+		summarizeBy: none
+		sourceColumn: p_return
+
+	column 'centre_shortage_pct'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 295d6fbf-430f-401d-bad4-09e2a319dcb4
+		summarizeBy: none
+		sourceColumn: centre_shortage_pct
+
+	column 'group_shortage_pct'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b4a69f3c-8d3a-4d99-b11c-21c9bdc14f1f
+		summarizeBy: none
+		sourceColumn: group_shortage_pct
+
+	column 'priority_score'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1ca3c448-0279-46a6-8f97-97b06d7ce3c9
+		summarizeBy: none
+		sourceColumn: priority_score
+
+	partition 'Donor Recall List' = m
+		mode: import
+		source =
+				let
+				    Source  = Csv.Document(File.Contents(DataFolder & "donor_recall_list.csv"),
+				                [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Keep    = Table.SelectColumns(Headers, {"rank", "donor_id", "home_bank_id", "blood_group", "gender", "age_band", "donations", "last_donation_date", "days_since_last", "first_channel", "p_return", "centre_shortage_pct", "group_shortage_pct", "priority_score"}),
+				    Blanks  = Table.ReplaceValue(Keep, "", null, Replacer.ReplaceValue, {"rank", "donor_id", "donations", "last_donation_date", "days_since_last", "p_return", "centre_shortage_pct", "group_shortage_pct", "priority_score"}),
+				    Typed   = Table.TransformColumnTypes(Blanks, {
+				        {"rank", Int64.Type},
+				        {"donor_id", Int64.Type},
+				        {"home_bank_id", type text},
+				        {"blood_group", type text},
+				        {"gender", type text},
+				        {"age_band", type text},
+				        {"donations", Int64.Type},
+				        {"last_donation_date", type date},
+				        {"days_since_last", Int64.Type},
+				        {"first_channel", type text},
+				        {"p_return", type number},
+				        {"centre_shortage_pct", type number},
+				        {"group_shortage_pct", type number},
+				        {"priority_score", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
