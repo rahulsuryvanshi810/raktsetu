@@ -169,7 +169,7 @@ def closing(total):
         d.text((90, y + 56), url, font=font(34, True), fill="white")
         y += 140
     y += 20
-    text_block(d, 60, y, "Open to Data Analyst internships from January 2027. Feedback welcome!", 30, "white", W - 120, bold=True)
+    text_block(d, 60, y, "Open to data analyst internships and entry-level roles. Can join immediately. Feedback welcome!", 30, "white", W - 120, bold=True)
     d.text((60, H - 140), "Synthetic data generated from documented blood-bank rules.", font=font(20), fill=(220, 170, 168))
     return im
 

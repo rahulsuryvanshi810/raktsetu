@@ -27,6 +27,6 @@ The data is synthetic, generated from documented blood-bank rules, because real 
 🔗 Live dashboard: https://rahulsuryvanshi810.github.io/raktsetu/
 💻 Code: https://github.com/rahulsuryvanshi810/raktsetu
 
-I'm looking for a data analyst internship from January 2027. Feedback welcome!
+I'm open to data analyst internships and entry-level roles, and can join immediately. Feedback welcome!
 
 #PowerBI #DataAnalytics #SQL #Tableau #Python #HealthcareAnalytics #SupplyChain #DataVisualization #DAX #Internship
