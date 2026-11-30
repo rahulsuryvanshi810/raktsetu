@@ -157,4 +157,4 @@ click **Refresh**.
 - Costs (₹ per wasted unit) are assumed processing charges, used only to put wastage in rupees.
 
 ---
-Built by **Rahul Suryavanshi** · [GitHub](https://github.com/rahulsuryvanshi810) · [LinkedIn](https://www.linkedin.com/in/rahul-suryvanshi-92546932a)
+MIT licensed · Built by **Rahul Suryavanshi** · [GitHub](https://github.com/rahulsuryvanshi810) · [LinkedIn](https://www.linkedin.com/in/rahul-suryvanshi-92546932a)

@@ -36,6 +36,8 @@
 5. **Forecast & action plan** - actual vs back-test vs forecast, tonight's transfer plan, donor recall list
 6. **Network policy (what-if)** - as-is vs network policy, transfers today
 
+Formatting is built in: branded header band, styled KPI cards, dropdown slicers, and the days-of-cover matrix coloured by the **Cover Colour** measure. Screenshots: `reports/screenshots/powerbi-*.png`.
+
 Tip: apply **Cover Colour** as conditional formatting (Format → Cell elements → Background → Field value) on the
 days-of-cover matrix, and use **Headline** as a dynamic title.
 

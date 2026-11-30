@@ -32,6 +32,24 @@ def measure_ref(name):
     return {"expr": {"Measure": {"Expression": {"SourceRef": {"Entity": "_Measures"}}, "Property": name}}}
 
 
+# friendly column headers in tables
+NICE = {"bank_name": "Blood centre", "district": "District", "hospital_name": "Hospital", "beds": "Beds",
+        "from_bank_id": "From", "to_bank_id": "To", "component": "Component", "blood_group": "Group",
+        "units": "Units", "earliest_expiry": "Earliest expiry", "road_km": "Road km", "rank": "Rank",
+        "donor_id": "Donor", "home_bank_id": "Centre", "days_since_last": "Days since last donation",
+        "p_return": "Return probability", "reason": "Reason", "component_name": "Component",
+        "patient_category": "Patient category", "organiser_type": "Camp organiser", "segment": "Donor segment",
+        "deferral_reason": "Deferral reason", "donor_type": "Donor type", "source": "Source",
+        "Units Unfilled": "Units short", "Units Requested": "Units requested", "Fill Rate %": "Fill rate",
+        "Units Produced": "Units produced", "Expiry Rate %": "Expiry rate", "Wasted Value (₹)": "Wasted value (₹)",
+        "Units via Transfer": "Via transfer", "Emergency Fill Rate %": "Emergency fill",
+        "Median TAT Emergency (min)": "Median emergency TAT (min)", "Units Transferred": "Units",
+        "Avg Transfer Distance km": "Avg km", "Units Expired": "Units expired",
+        "Scenario Unfilled As-is": "Short today", "Scenario Unfilled Smart": "Short (network policy)",
+        "Scenario Expired As-is": "Expired today", "Scenario Expired Smart": "Expired (network policy)",
+        "Actual Weekly Units": "Actual", "Back-test Forecast": "Back-test", "Forecast Units": "Forecast",
+        "Forecast Low": "Low (80%)", "Forecast High": "High (80%)", "Donations Collected": "Bags collected"}
+
 M = lambda p: ("Measure", "_Measures", p)
 C = lambda e, p: ("Column", e, p)
 
@@ -71,6 +89,10 @@ def visual(vid, vtype, x, y, w, h, roles, title=None, objects=None, vc=None):
           "drillFilterOtherVisuals": True, "vcObjects": vc if vc is not None else panel(title)}
     if objects:
         sv["objects"] = objects
+    names = {qr: NICE[qr.split(".", 1)[1]] for fields in roles.values() for qr in
+             (f"{e}.{p_}" for _, e, p_ in fields) if qr.split(".", 1)[1] in NICE}
+    if names:
+        sv["columnProperties"] = {k: {"displayName": v} for k, v in names.items()}
     cfg = {"name": vid, "layouts": [{"id": 0, "position": {"x": x, "y": y, "z": 1, "width": w, "height": h}}],
            "singleVisual": sv}
     return {"x": x, "y": y, "z": 1, "width": w, "height": h, "config": json.dumps(cfg), "filters": "[]"}

@@ -1,0 +1,32 @@
+Hospitals were short of 28,341 units of blood. In the same two years, 63,250 units expired on blood bank shelves. 🩸
+
+I wanted to understand how both can happen at once, so I built RaktSetu ("blood bridge"): an end-to-end analytics project on 10 blood centres and 40 hospitals across Pune, Kolhapur, Sangli, Satara and Solapur, tracing 3.4 lakh blood units from the donor's chair to a patient, an expiry bin or a lab discard.
+
+What I found:
+🔹 In 96% of months, one centre ran short while another nearby centre let the same component expire.
+🔹 Platelets last only 5 days. Their fill rate drops to 54% in the dengue season, yet 46% of platelets made in Jan–Apr expire.
+🔹 Summer is predictable: colleges close, camps dry up, and 1 in 4 thalassaemia transfusion visits in May–June was short.
+🔹 Rh-negative patients got 73% of the red cells they needed vs 92% for Rh-positive patients.
+🔹 Only 43% of first-time donors come back within a year.
+
+Then I replayed the same two years with one change: centres act as a network (wider emergency calls, nightly moves of near-expiry units to centres running low). Same donations, same patients:
+✅ 26% fewer units short
+✅ 11% fewer units expired
+
+What I built:
+📊 Power BI: 17-table star schema, 92 DAX measures, row-level security per centre, a safety-stock what-if, 6 report pages
+🗄️ SQL: 15 business questions with CTEs and window functions
+📈 Tableau: LOD and table calculations
+🐍 Python: a day-by-day inventory simulation (first-expiry-first-out, ABO/Rh compatibility), demand forecasting with back-testing, and a donor-return model that ranks who to call first
+🌐 A live interactive dashboard + 18 data-quality tests
+
+One honest lesson: on the dengue peak a simple seasonal model beat gradient boosting (15% vs 21.6% error). Two years of history is one dengue season for an ML model.
+
+The data is synthetic, generated from documented blood-bank rules, because real unit-level records are confidential. The method works the same on real data.
+
+🔗 Live dashboard: https://rahulsuryvanshi810.github.io/raktsetu/
+💻 Code: https://github.com/rahulsuryvanshi810/raktsetu
+
+I'm looking for a data analyst internship from January 2027. Feedback welcome!
+
+#PowerBI #DataAnalytics #SQL #Tableau #Python #HealthcareAnalytics #SupplyChain #DataVisualization #DAX #Internship
